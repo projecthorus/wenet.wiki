@@ -8,6 +8,15 @@ $ echo "Hello World"
 
 
 # 1. Dependencies
+# 1.1 - Hardware
+Wenet requires a RTLSDR of some sort to receive the transmitted signal, and of course some sort of antenna suited to the operating band (usually the 70cm amateur radio band).
+We highly recommend the ['v3' rtl-sdr.com](www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/) dongles.
+
+To achieve best receive performance, a preamplifier should be used between the RTLSDR and the antenna, ideally as close to the antenna feed-point as possible. Examples of suitable amplifiers include:
+ * MiniKits range: http://www.minikits.com.au/electronic-kits/rf-amplifiers/rf-preamplifiers
+ * UpuTronics Filtered Preamps: https://store.uputronics.com/index.php?route=product/category&path=59
+
+# 1.2 - Software
 From a stock Ubuntu 16.04.x installation, the following packages were required:
 
 git subversion cmake build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
