@@ -61,35 +61,43 @@ $ cd  ~/
 We need some binaries from the codec2-dev repository:
 (Note that we are using a specific revision number to ensure developmental changes don't break things.)
 
-> svn checkout -r 2914 http://svn.code.sf.net/p/freetel/code/codec2-dev/
-> cd codec2-dev
-> mkdir build
-> cd build
-> cmake ../
-> make
-> cp ~/codec2-dev/build/src/fsk_demod ~/wenet/rx/
-> cp ~/codec2-dev/build/src/drs232_ldpc ~/wenet/rx/
+```
+$ svn checkout -r 2914 http://svn.code.sf.net/p/freetel/code/codec2-dev/
+$ cd codec2-dev
+$ mkdir build
+$ cd build
+$ cmake ../
+$ make
+$ cp ~/codec2-dev/build/src/fsk_demod ~/wenet/rx/
+$ cp ~/codec2-dev/build/src/drs232_ldpc ~/wenet/rx/
+```
 
 We also need to copy out the FSK Demod GUI Utility from this repository
-> cp ~/codec2-dev/octave/fskdemodgui.py ~/wenet/rx/
+```
+$ cp ~/codec2-dev/octave/fskdemodgui.py ~/wenet/rx/
+```
 
 
-CALLSIGN AND SHORTCUTS SETUP
-----------------------------
+# 4. Callsign & Shortcuts Setup
+
 cd into the wenet directory:
-> cd ~/wenet/
+```
+$ cd ~/wenet/
+```
 
-Edit start_rx.sh using your favourite text editor, and change the line:
-
+Edit `start_rx.sh` using your favourite text editor, and change the line:
+```
    MYCALL=CHANGEME
+```
+so that your callsign is in place of `CHANGEME`.
 
-so that your callsign is in place of CHANGEME.
 If you are using a RTLSDR V3 and need the bias-tee enabled, uncomment the marked line by removing the
 '#' at the start of the line.
 
 Next, copy the two .desktop files to your desktop by running:
-
-> cp rx/*.desktop ~/Desktop/
+```
+$ cp rx/*.desktop ~/Desktop/
+```
 
 If your username is somethign other than 'wenet', you will need to edit the Start_SSDV.desktop file, 
 so that the 'Exec='' line contains the correct path to start_rx.sh
@@ -98,8 +106,7 @@ If the shortcuts don't show up with a 'diamond gears' icon on the desktop, right
 in the permissions tab, click 'Allow executing file as program'
 
 
-TESTS
------
+# 5. Testing
 You should now be able to start up the receiving software stack by clicking on the 'Start Wenet RX'.
 
 Three windows should appear:
@@ -113,12 +120,15 @@ You can kill all the RX processes by running the 'Kill RX' shortcut on the deskt
 If you have a recorded sample, you can replay it by doing:
 
 Opening the SSDV Viewer GUI by running:
-> cd rx
-> python rx_gui.py &
+```
+$ cd rx
+$ python rx_gui.py &
+```
 
 Then 'playback' the sample file using:
-
-> python replay.py 1000000 <filenamehere> | csdr convert_u8_f | csdr bandpass_fir_fft_cc 0.05 0.45 0.05 | csdr realpart_cf | csdr gain_ff 0.5 | csdr convert_f_s16 | ./fsk_demod 2XS 8 923096 115387 - - S 2> >(python fskdemodgui.py --wide) | ./drs232_ldpc - -  -vv| python rx_ssdv.py --partialupdate 16
+```
+$ python replay.py 1000000 <filenamehere> | csdr convert_u8_f | csdr bandpass_fir_fft_cc 0.05 0.45 0.05 | csdr realpart_cf | csdr gain_ff 0.5 | csdr convert_f_s16 | ./fsk_demod 2XS 8 923096 115387 - - S 2> >(python fskdemodgui.py --wide) | ./drs232_ldpc - -  -vv| python rx_ssdv.py --partialupdate 16
+```
 
 
 
