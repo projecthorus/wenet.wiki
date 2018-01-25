@@ -69,7 +69,24 @@ Run `sudo raspi-config`, and under Interfacing options, enable:
  * SPI
  * Serial (When prompted, set 'Enable Login Shell' to NO, and 'Serial Port Hardware Enabled' to YES.)
 
-# 3. Initial Testing
+## 2.5 GPS-NTPD Sync (Optional)
+If required, the attached GPS unit can be used to synchronise the system clock, via NTPd's [Shared Memory Interface](http://doc.ntp.org/4.2.8/drivers/driver28.html).
+
+To use this, we need to grab the ntpdshm python library from pip, and also install the NTPD server:
+```
+$ sudo apt-get install ntp
+$ sudo pip install ntpdshm
+```
+
+The NTP config file (`/etc/ntp.conf`) then need to be edited, and the following lines added at the end of the file:
+```
+server 127.127.28.2 minpoll 4 maxpoll 4
+fudge 127.127.28.2 time1 0.09 refid PYTH stratum 2
+```
+Restart NTPD using `sudo /etc/init.d/ntp restart`
+
+# 3. Testing
+## 3.1 FSK Modulator
 This section assumes you have a [Wenet Receiver](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Ubuntu-Debian)) available. 
 
 Before testing with a camera, is is useful to transmit some test images to check the FSK modulator is working. The `test_images` directory contains a set of test images that you can transmit. Run:
@@ -82,7 +99,7 @@ This will produce SSDV-compressed versions of the JPEG images, and may take a fe
 Now, we need to start up the radio module:
 ```
 $ cd ~/wenet/tx
-$ sudo python init_rfm98w.py --frequency <freq>
+$ python init_rfm98w.py --frequency <freq>
 ```
 Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 441.200 MHz, under an Advanced amateur radio licence.
 
@@ -94,5 +111,34 @@ $ python tx_test_images.py YOURCALLSIGN
 ```
 Hopefully images will start appearing on your Wenet receiver!
 
-# 4. Other Device Checks
+## 3.2 GPS Check
+To check that the RPi can communicate with an attached uBlox GPS unit, run:
+```
+$ cd ~/wenet/tx
+$ python ublox.py /dev/ublox
+```
+A large amount of JSON objects should be written to the terminal, containing the various GPS parameters (latitude, longitude, time, etc)
+
+If you set up NTPD earlier, you can run `ntpq -p`, and you should see a `SHM(2)` entry in the list of NTP peers.
+
+## 3.3 Pi Camera Check
+The [`WenetPiCam.py`](https://github.com/projecthorus/wenet/blob/master/tx/WenetPiCam.py#L302) file contains a test script which will capture and transmit images. This can be run with:
+```
+$ python WenetPiCam.py YOURCALL
+```
+Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator.
+
+# 4. Setup for Automatic Transmissions
+The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. 
+
+The [`start_tx.sh`](https://github.com/projecthorus/wenet/blob/master/start_tx.sh) script in `~/wenet` is designed to be run from /etc/rc.local on boot, and starts up the radio and the tx_picam_gps.py script. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary. 
+
+You can then add the following line into /etc/rc.local  (just before the `exit 0` line) to start it at boot:
+```
+/home/pi/wenet/start_tx.sh &
+```
+
+Some further configuration may be required depending on your payload setup. The main things you may want to change are the capture & transmit resolutions, and whether horizontal/vertical flip is used (depends on your camera orientation). These settings are all around [line 138](https://github.com/projecthorus/wenet/blob/master/tx/tx_picam_gps.py#L138). 
+
+You should now be able to reboot the Raspberry Pi, and have it transmit images automatically!
 
