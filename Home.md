@@ -6,3 +6,4 @@ This codebase consists of:
  * Transmitter code (`tx` directory), intended to be run on a Raspberry Pi (2A, Zero, Zero W). Currently we are using HopeRF RFM98W modules, operating in a 'direct asynchronous FSK' mode, modulated from the Pi's UART TXD pin.
  * Receiver code (`rx` directory), intended to be run on a Linux laptop, using a RTLSDR as the receiver. 
 
+Refer to the pages on the right for information on how to setup a [Wenet Receiver Station](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Ubuntu-Debian)), or a [Wenet Transmitter](https://github.com/projecthorus/wenet/wiki/Wenet-TX-Payload-Instructions).
