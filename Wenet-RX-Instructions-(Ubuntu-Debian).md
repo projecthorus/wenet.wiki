@@ -33,9 +33,13 @@ If you haven't already downloaded this repository, do so using:
 $ git clone https://github.com/projecthorus/wenet.git
 ```
 
-# 3. rtl-sdr (from source)
-As we might want to use the bias-tee option in the newer v3 RTLSDR's, we will need to compile the rtl-sdr
-software from source:
+# 3. rtl-sdr
+As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer). In that case, just run:
+```
+$ sudo apt-get install rtl-sdr
+```
+
+If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
 $ git clone https://github.com/rtlsdrblog/rtl-sdr
 $ cd rtl-sdr
