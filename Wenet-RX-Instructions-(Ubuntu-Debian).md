@@ -58,9 +58,10 @@ $ rtl_test
 
 # 3. Other Dependencies
 The following git repositories need to be cloned, built and installed:
-
+```
 https://github.com/fsphil/ssdv.git
 https://github.com/simonyiszk/csdr.git
+```
 
 In general terms, you would use the following to build and install:
 ```
