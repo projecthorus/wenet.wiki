@@ -41,7 +41,7 @@ $ sudo apt-get install rtl-sdr
 
 If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
 ```
-$ git clone https://github.com/rtlsdrblog/rtl-sdr
+$ git clone https://github.com/osmocom/rtl-sdr.git
 $ cd rtl-sdr
 $ mkdir build
 $ cd build
