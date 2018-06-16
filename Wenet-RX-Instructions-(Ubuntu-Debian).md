@@ -1,4 +1,4 @@
-The following assumes you are operating from a stock Ubuntu 16.04.x installation, and that everything
+The following assumes you are operating from a stock Ubuntu 16.04.x (or newer) installation, and that everything
 is being downloaded into your home directory.
 
 Commands that you need to run in a terminal are prefixed with '$' like so:
