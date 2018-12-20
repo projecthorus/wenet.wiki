@@ -1,4 +1,4 @@
-The following assumes you are operating from a stock Ubuntu 16.04.x (or newer) installation, and that everything
+The following assumes you are operating from a stock Ubuntu 18.04.x (or newer) installation, and that everything
 is being downloaded into your home directory.
 
 Commands that you need to run in a terminal are prefixed with '$' like so:
@@ -17,7 +17,7 @@ To achieve best receive performance, a preamplifier should be used between the R
  * UpuTronics Filtered Preamps: https://store.uputronics.com/index.php?route=product/category&path=59
 
 # 1.2 - Software
-From a stock Ubuntu 16.04.x installation, the following packages were required:
+From a stock Ubuntu 18.04.x installation, the following packages were required:
 
 git subversion cmake build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
 
