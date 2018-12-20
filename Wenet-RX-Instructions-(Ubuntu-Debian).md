@@ -34,14 +34,20 @@ $ git clone https://github.com/projecthorus/wenet.git
 ```
 
 # 3. rtl-sdr
-As we may we wish to use the bias-tee option in the newer v3 RTLSDRs, we need a fairly recent version of the rtl-sdr software. Recent ubuntu distributions provide this support in the rtl-sdr package (package version 0.5.3-12 or newer). In that case, just run:
+If you don't have a need to use the internal bias-tee option in some of the new RTLSDRs (i.e. you are using a separately powered preamp), then you can just install rtl-sdr from your system package manager using:
+
 ```
 $ sudo apt-get install rtl-sdr
 ```
 
-If your package manager's version of rtl-sdr *does not* provide bias-tee support (no -T option), then you will need to compile from source:
+However, if you wish to use the bias-tee option in the newer RTL-SDR Blog v3 dongles, we need to use rtlsdrblog's fork of the rtl-sdr libraries to provide the rtl_biast utility.
+
+IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source. (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
+
+Once you are sure there are no system rtl-sdr libraries installed, run:
+
 ```
-$ git clone https://github.com/osmocom/rtl-sdr.git
+$ git clone https://github.com/rtlsdrblog/rtl-sdr
 $ cd rtl-sdr
 $ mkdir build
 $ cd build
@@ -49,7 +55,7 @@ $ cmake -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON ../
 $ sudo make install
 $ sudo ldconfig
 ```
-IMPORTANT NOTE: Make sure to remove any installations of rtl-sdr already on your system before compiling/installing from source. (i.e. `sudo apt-get remove rtl-sdr librtlsdr0 librtlsdr-dev`
+
 
 Confirm you can communicate with your rtl-sdr by running:
 ```
@@ -63,34 +69,38 @@ https://github.com/fsphil/ssdv.git
 https://github.com/simonyiszk/csdr.git
 ```
 
-In general terms, you would use the following to build and install:
 ```
-$ git clone <url above>
-$ cd ssdv   (or csdr)
+$ git clone https://github.com/fsphil/ssdv.git
+$ cd ssdv
 $ make
 $ sudo make install
 $ cd  ~/
 ```
 
-We need some binaries from the codec2-dev repository:
-(Note that we are using a specific revision number to ensure developmental changes don't break things.)
+```
+$ git clone https://github.com/simonyiszk/csdr.git
+$ cd csdr
+$ make
+$ sudo make install
+$ cd  ~/
+```
+(Note: CSDR is not needed if you are using a newer RTLSDR dongle.)
+
+
+We also need some binaries from the codec2-dev repository:
+(Note that we are using a specific SVN revision number to ensure developmental changes don't break things.)
 
 ```
-$ svn checkout -r 2914 http://svn.code.sf.net/p/freetel/code/codec2-dev/
+$ svn checkout -r 3913 http://svn.code.sf.net/p/freetel/code/codec2-dev/
 $ cd codec2-dev
 $ mkdir build
 $ cd build
 $ cmake ../
-$ make
+$ make fsk_demod
+$ make drs232_ldpc
 $ cp ~/codec2-dev/build/src/fsk_demod ~/wenet/rx/
 $ cp ~/codec2-dev/build/src/drs232_ldpc ~/wenet/rx/
 ```
-
-We also need to copy out the FSK Demod GUI Utility from this repository
-```
-$ cp ~/codec2-dev/octave/fskdemodgui.py ~/wenet/rx/
-```
-
 
 # 4. Callsign & Shortcuts Setup
 
@@ -99,14 +109,14 @@ cd into the wenet directory:
 $ cd ~/wenet/
 ```
 
-Edit `start_rx.sh` using your favourite text editor, and change the line:
-```
-   MYCALL=CHANGEME
-```
-so that your callsign is in place of `CHANGEME`.
+Edit `start_rx.sh` using your favourite text editor, and change the following:
 
-If you are using a RTLSDR V3 and need the bias-tee enabled, uncomment the marked line by removing the
-'#' at the start of the line.
+```
+MYCALL=CHANGEME
+```
+
+There are a number of other options that you may want to change in that file, so it's worth having a read through and change options as necessary.
+
 
 Next, copy the two .desktop files to your desktop by running:
 ```
@@ -130,19 +140,6 @@ Three windows should appear:
 
 You can kill all the RX processes by running the 'Kill RX' shortcut on the desktop.
 
-
-If you have a recorded sample, you can replay it by doing:
-
-Opening the SSDV Viewer GUI by running:
-```
-$ cd rx
-$ python rx_gui.py &
-```
-
-Then 'playback' the sample file using:
-```
-$ python replay.py 1000000 <filenamehere> | csdr convert_u8_f | csdr bandpass_fir_fft_cc 0.05 0.45 0.05 | csdr realpart_cf | csdr gain_ff 0.5 | csdr convert_f_s16 | ./fsk_demod 2XS 8 923096 115387 - - S 2> >(python fskdemodgui.py --wide) | ./drs232_ldpc - -  -vv| python rx_ssdv.py --partialupdate 16
-```
 
 
 
