@@ -91,7 +91,7 @@ We also need some binaries from the codec2-dev repository:
 (Note that we are using a specific SVN revision number to ensure developmental changes don't break things.)
 
 ```
-$ svn checkout -r 3913 http://svn.code.sf.net/p/freetel/code/codec2-dev/
+$ svn checkout -r 3915 http://svn.code.sf.net/p/freetel/code/codec2-dev/
 $ cd codec2-dev
 $ mkdir build
 $ cd build
