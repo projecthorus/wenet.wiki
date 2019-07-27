@@ -68,7 +68,7 @@ https://github.com/fsphil/ssdv.git
 https://github.com/simonyiszk/csdr.git
 ```
 
-# 4.1. Building SSTV
+# 4.1. Building SSDV
 ```
 $ git clone https://github.com/fsphil/ssdv.git
 $ cd ssdv
