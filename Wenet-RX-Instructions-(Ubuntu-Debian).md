@@ -56,19 +56,19 @@ $ sudo make install
 $ sudo ldconfig
 ```
 
-
 Confirm you can communicate with your rtl-sdr by running:
 ```
 $ rtl_test
 ```
 
-# 3. Other Dependencies
+# 4. Other Dependencies
 The following git repositories need to be cloned, built and installed:
 ```
 https://github.com/fsphil/ssdv.git
 https://github.com/simonyiszk/csdr.git
 ```
 
+# 4.1. Building SSTV
 ```
 $ git clone https://github.com/fsphil/ssdv.git
 $ cd ssdv
@@ -77,6 +77,10 @@ $ sudo make install
 $ cd  ~/
 ```
 
+# 4.2. Building CSDR (not always required)
+
+Note: CSDR is not needed if you are using a RTLSDR dongle which does *not* have a Elonics E4000 tuner. I.e. it is not required with the RTLSDR Blog v3 dongles. If you do have one of these older SDRs, I suggest you upgrade! Otherwise...
+
 ```
 $ git clone https://github.com/simonyiszk/csdr.git
 $ cd csdr
@@ -84,27 +88,19 @@ $ make
 $ sudo make install
 $ cd  ~/
 ```
-(Note: CSDR is not needed if you are using a newer RTLSDR dongle.)
 
+# 4.3. Building required FSK demodulation binaries.
 
-We also need some binaries from the codec2-dev repository:
-(Note that we are using a specific SVN revision number to ensure developmental changes don't break things.)
-
+cd into the wenet/src directory:
 ```
-$ svn checkout -r 4065 http://svn.code.sf.net/p/freetel/code/codec2-dev/
-$ cd codec2-dev
-$ mkdir build
-$ cd build
-$ cmake ../
-$ make fsk_demod
-$ make drs232_ldpc
-$ cp ~/codec2-dev/build/src/fsk_demod ~/wenet/rx/
-$ cp ~/codec2-dev/build/src/drs232_ldpc ~/wenet/rx/
+$ cd ~/wenet/src/
+$ make
 ```
+You should see a few gcc commands followed by the message `Binaries copied to ../rx/`
 
-# 4. Callsign & Shortcuts Setup
 
-cd into the wenet directory:
+# 5. Callsign & Shortcuts Setup
+Go back to the main wenet directory:
 ```
 $ cd ~/wenet/
 ```
@@ -123,14 +119,14 @@ Next, copy the two .desktop files to your desktop by running:
 $ cp rx/*.desktop ~/Desktop/
 ```
 
-If your username is somethign other than 'wenet', you will need to edit the Start_SSDV.desktop file, 
+If your username is something other than 'wenet', you will need to edit the Start_SSDV.desktop file, 
 so that the 'Exec='' line contains the correct path to start_rx.sh
 
 If the shortcuts don't show up with a 'diamond gears' icon on the desktop, right click on them, and 
 in the permissions tab, click 'Allow executing file as program'
 
 
-# 5. Testing
+# 6. Testing
 You should now be able to start up the receiving software stack by clicking on the 'Start Wenet RX'.
 
 Three windows should appear:
