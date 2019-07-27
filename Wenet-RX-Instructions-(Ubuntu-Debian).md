@@ -19,11 +19,11 @@ To achieve best receive performance, a preamplifier should be used between the R
 # 1.2 - Software
 From a stock Ubuntu 18.04.x installation, the following packages were required:
 
-git subversion cmake build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
+git subversion cmake bc build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
 
 These can be installed using:
 ```
-$ sudo apt-get install git subversion cmake build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
+$ sudo apt-get install git subversion cmake bc build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
 ```
 
 
