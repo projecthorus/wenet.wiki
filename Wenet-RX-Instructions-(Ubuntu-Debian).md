@@ -26,6 +26,10 @@ These can be installed using:
 $ sudo apt-get install git subversion cmake bc build-essential python-numpy python-pyqtgraph python-crcmod python-requests python-pip python-pyqt5 libfftw3-dev libspeexdsp-dev libsamplerate0-dev libusb-1.0-0-dev
 ```
 
+Finally, we need to install a few additional Python packages:
+```
+$ sudo pip install flask flask-socketio
+```
 
 # 2. Downloading This Repository
 If you haven't already downloaded this repository, do so using:
@@ -68,7 +72,7 @@ https://github.com/fsphil/ssdv.git
 https://github.com/simonyiszk/csdr.git
 ```
 
-# 4.1. Building SSDV
+## 4.1. Building SSDV
 ```
 $ git clone https://github.com/fsphil/ssdv.git
 $ cd ssdv
@@ -77,7 +81,7 @@ $ sudo make install
 $ cd  ~/
 ```
 
-# 4.2. Building CSDR (not always required)
+## 4.2. Building CSDR (not always required)
 
 Note: CSDR is not needed if you are using a RTLSDR dongle which does *not* have a Elonics E4000 tuner. I.e. it is not required with the RTLSDR Blog v3 dongles. If you do have one of these older SDRs, I suggest you upgrade! Otherwise...
 
@@ -89,7 +93,7 @@ $ sudo make install
 $ cd  ~/
 ```
 
-# 4.3. Building required FSK demodulation binaries.
+## 4.3. Building required FSK demodulation binaries.
 
 cd into the wenet/src directory:
 ```
