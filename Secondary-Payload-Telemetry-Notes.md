@@ -41,6 +41,7 @@ rsn_pairwise=CCMP
 ```
 
 ### /home/pi/checkAP.sh
+**NOTE: This script was replaced by check_temp.py below.**
 This file was run on a 10-minute cron job, to check if the secondary payload was still connected, and if not, reboot the WiFi AP. `z19a.local` was the hostname of the secondary payload.
 
 ```
@@ -61,7 +62,7 @@ fi
 ```
 
 ### /home/pi/check_temp.py
-This script was started on boot via rc.local
+This script was started on boot via rc.local. It checked for the presence of the secondary payload on the wifi network, and if not present, restarted the wifi. It would also disable the wifi if the RPi CPU temperature reached a user-defined threshold.
 ```
 #!/usr/bin/env python
 #
