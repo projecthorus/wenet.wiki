@@ -130,6 +130,12 @@ $ python WenetPiCam.py YOURCALL
 ```
 Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator.
 
+# 3.4 Setting the Focus
+```
+$ raspivid -t 0 -l -o tcp://0.0.0.0:3333
+```
+VLC: tcp/h264://your.pi.ip.address:3333
+
 # 4. Setup for Automatic Transmissions
 The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. 
 
