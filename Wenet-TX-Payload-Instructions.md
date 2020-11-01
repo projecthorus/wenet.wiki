@@ -136,6 +136,10 @@ $ raspivid -t 0 -l -o tcp://0.0.0.0:3333
 ```
 VLC: tcp/h264://your.pi.ip.address:3333
 
+# 3.5 Hardware Watchdog
+
+https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
+
 # 4. Setup for Automatic Transmissions
 The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. 
 
