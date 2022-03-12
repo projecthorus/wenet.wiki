@@ -70,7 +70,7 @@ We will make a directory to store a startup script, and to save received images 
 ```sh
 mkdir -p ~/wenet/rx_images
 cd ~/wenet/
-curl -o start_docker.sh TODO
+curl -o start_docker.sh https://raw.githubusercontent.com/projecthorus/wenet/master/start_docker.sh
 chmod +x start_docker.sh
 ```
 
