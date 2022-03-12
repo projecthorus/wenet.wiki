@@ -29,6 +29,8 @@ Wenet reception has been successful using the following platforms:
 
 Any reasonably modern single-board computer (Pi 3B+ performance or better) should be able to handle Wenet reception, and most modern laptops (when running a Linux OS) should also work.
 
+As the Wenet receiver interface is now browser-based, your Linux installation will also need a modern-ish web browser, such as Firefox or Chromium.
+
 ## 2. Software Dependencies
 
 ## 2.1. Installing Docker
