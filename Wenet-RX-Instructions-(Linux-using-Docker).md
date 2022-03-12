@@ -62,5 +62,61 @@ sudo modprobe -r dvb_usb_rtl28xxu
 
 If the `modprobe -r` command errors, a reboot may be required to unload the module.
 
-### 3. Configuring and Starting up the Docker Image
+## 3. Configuring and Starting up the Docker Image
+
+### 3.1. Configuring
+We will make a directory to store a startup script, and to save received images to:
+
+```sh
+mkdir -p ~/wenet/rx_images
+cd ~/wenet/
+curl -o start_docker.sh TODO
+chmod +x start_docker.sh
+```
+
+Modify the start_docker.script and update the fields within as appropriate. At the very least ensure you update your callsign!
+
+### 3.2. Startup
+From within the `wenet` directory, run the image by running:
+```sh
+$ ./start_docker.sh 
+```
+
+You can check the status of the container by checking the logs:
+```sh
+docker logs --tail 50 --follow wenet
+```
+This will usually show a lot of debug information, which may be a bit hard to interpret!
+
+### 3.3. Viewing the Web Interface
+Open a web browser and navigate to: http://localhost:5003/
+
+If all is working, this should show the Wenet web interface. The SNR value in the top-right corner should update even if only noise is being received (values of 3-4 dB are normal when receiving nothing). SNR values of >10dB are required for reliable reception of packets. Abnormally high values (e.g. >25 dB) may indicate you have a strong local interferer which the receiver is latching onto.
+
+The main image display in the centre of the page will update as image packets are received. At the bottom of the page is further information on the image being received, and the status of packet uploads to ssdv.habhub.org. Also visible at the bottom of the page is the 'debug log' from the payload, showing the status of image capture and processing.
+
+### 3.4. Accessing Received Images
+To see live image data received by all the receivers of a flight, visit https://ssdv.habhub.org/
+
+Images received just by your station are available in the `wenet/rx_images` directory.
+
+### 3.5. Stopping / Restarting
+The container can be stopped by running:
+```sh
+$ docker stop wenet
+```
+
+To restart the container (for example, if you changed a setting in `start_docker.sh`, just re-run `./start_docker.sh`.
+
+### 3.6. Updating
+Updating the docker image can be accomplished by running:
+```
+$ docker pull ghcr.io/projecthorus/wenet:latest
+```
+
+You must then start the container again using the `start_docker.sh` script.
+
+
+
+
 
