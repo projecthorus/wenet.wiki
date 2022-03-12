@@ -1,3 +1,5 @@
+*These instructions are deprecated in favour of the [Docker-based install](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Linux-using-Docker)), running the 'headless' version of Wenet RX.*
+
 The following assumes you are operating from a stock Ubuntu 18.04.x (or newer) installation, and that everything
 is being downloaded into your home directory.
 
