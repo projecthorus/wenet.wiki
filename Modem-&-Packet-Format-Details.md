@@ -11,7 +11,7 @@ Packet framing is as follows:
 
 No scrambling or interleaving is used in the transmission. It was decided this was un-necessary due to the very short on-air time of each packet. Robustness to 'swing-fading' (fading from the balloon payload swinging or spinning) would require very long interleaving durations, which were deemed impractical for this system.
 
-## Payloads
+## Payload Formats
 Wenet packet payloads start with a single byte identifier, followed by 255 bytes of data. If the content to be transmitted is less than 255 bytes, it must be padded out to 255 bytes.
 
 The following packet payload identifiers are used:
