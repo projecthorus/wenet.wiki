@@ -1,6 +1,5 @@
 The Wenet imagery downlink encapsulates [Slow-Scan-Digital-Video](https://github.com/fsphil/ssdv) (SSDV) packets within a layer of LDPC forward error correction and some light framing.
 
-
 ## Packet Framing
 Packet framing is as follows:
 * Preamble: 16 repeats of 0x55. May not be required, but helps with timing estimation on the demod.
@@ -10,6 +9,16 @@ Packet framing is as follows:
 * Parity bits: 516 bits (zero-padded to 65 bytes) of LDPC parity bits, using a r=0.8 Repeat-accumulate code, developed by Bill Cowley, VK5DSP. See [ldpc_enc.c](https://github.com/projecthorus/wenet/blob/master/tx/ldpc_enc.c) for more details.
 
 No scrambling or interleaving is used in the transmission. It was decided this was un-necessary due to the very short on-air time of each packet. Robustness to 'swing-fading' (fading from the balloon payload swinging or spinning) would require very long interleaving durations, which were deemed impractical for this system.
+
+## Modulation
+* Modulation: 2-FSK
+* Baud Rate: Ideally 115.2k, however thanks to the RPi's UART module it's actually 115177 baud.
+
+As we are using the RPi's UART to modulate the radio IC in direct-asynchronous mode, this means we are unfortunately transmitting each byte described below with RS232 framing. This means our byte is actually encoded as: `0 LSB ... MSB 1`, and we have a 20% overhead. The theoretical user data rate through the Wenet link (after packet framing and FEC) ends up being approximately 9kB/s.
+
+The demodulator code ([drs232_ldpc](https://github.com/projecthorus/wenet/blob/master/src/drs232_ldpc.c)) handles the 'de-RS232-ing' and performs LDPC decoding. 
+
+Future work should investigate making use of the radio IC's packet FIFO to send packets without the RS232 framing.
 
 ## Payload Formats
 Wenet packet payloads start with a single byte identifier, followed by 255 bytes of data. If the content to be transmitted is less than 255 bytes, it must be padded out to 255 bytes.
