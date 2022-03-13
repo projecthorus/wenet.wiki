@@ -82,6 +82,8 @@ From within the `wenet` directory, run the image by running:
 $ ./start_docker.sh 
 ```
 
+The first time this is run, it will download the required docker images, this may take a few minutes.
+
 You can check the status of the container by checking the logs:
 ```sh
 docker logs --tail 50 --follow wenet
