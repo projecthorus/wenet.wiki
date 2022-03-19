@@ -82,7 +82,7 @@ Restart NTPD using `sudo /etc/init.d/ntp restart`
 
 # 3. Testing
 ## 3.1 FSK Modulator
-This section assumes you have a [Wenet Receiver](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Ubuntu-Debian)) available. 
+This section assumes you have a [Wenet Receiver](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Linux-using-Docker)) available. 
 
 Before testing with a camera, is is useful to transmit some test images to check the FSK modulator is working. The `test_images` directory contains a set of test images that you can transmit. Run:
 ```
@@ -96,13 +96,13 @@ Now, we need to start up the radio module:
 $ cd ~/wenet/tx
 $ python3 init_rfm98w.py --frequency <freq>
 ```
-Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence.
+Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence, though it's possibly to run this with even a Foundation level license.
 
-A carrier should now be transmitted on the supplied frequency.
+A carrier should now be transmitted a bit above the supplied frequency.
 
 We can now start transmitting the test images using:
 ```
-$ python3 tx_test_images.py YOURCALLSIGN
+$ python3 tx_test_images.py N0CALL
 ```
 Hopefully images will start appearing on your Wenet receiver!
 
