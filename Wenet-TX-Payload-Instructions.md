@@ -103,7 +103,7 @@ A carrier should now be transmitted a bit above the supplied frequency.
 
 We can now start transmitting the test images using:
 ```
-$ python3 tx_test_images.py N0CALL
+$ python3 tx_test_images.py
 ```
 Hopefully images will start appearing on your Wenet receiver!
 
