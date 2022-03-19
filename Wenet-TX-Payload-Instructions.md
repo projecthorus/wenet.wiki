@@ -45,6 +45,7 @@ $ sudo make install
 ## 2.2 Downloading Wenet
 Run:
 ```
+$ cd
 $ git clone https://github.com/projecthorus/wenet.git
 $ sudo cp ~/wenet/tx/99-usb-serial.rules /etc/udev/rules.d/
 ```
