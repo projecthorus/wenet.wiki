@@ -33,7 +33,7 @@ As the Wenet receiver interface is now browser-based, your Linux installation wi
 
 ## 2. Software Dependencies
 
-## 2.1. Installing Docker
+### 2.1. Installing Docker
 It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If you already have Docker installed, then hopefully you already know what you're doing here!
 
 A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
@@ -41,6 +41,11 @@ A quick way to install the latest version of Docker is by using the [convenience
 ```sh
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
+```
+
+If you see errors along the lines of "InRelease' changed its 'Suite' value from 'stable' to 'oldstable'", then you are likely running an out-of-date version of Raspbian. You can temporarily get around this error by running the command:
+```sh
+sudo apt update --allow-releaseinfo-change
 ```
 
 To be able to run `docker` commands as your non-root user (recommended), run:
@@ -51,7 +56,29 @@ sudo usermod -aG docker $(whoami)
 
 You will need to logout and log back in afterwards to pick up the changes to group membership.
 
-### 2.2. RTL-SDR Kernel Blacklisting
+### 2.2. Testing the Docker Install
+After logging out and back in, test that docker is available by running:
+```sh
+docker version
+```
+
+This should return something along the lines of:
+```
+Client: Docker Engine - Community
+ Version:           20.10.14
+ API version:       1.41
+ ... more lines here ...
+Server: Docker Engine - Community
+ Engine:
+  Version:          20.10.14
+  API version:      1.41 (minimum version 1.12)
+  ... more lines here ...
+```
+
+If you don't see the server section then you likely haven't give your user the correct permissions (see above).
+
+
+### 2.3. RTL-SDR Kernel Blacklisting
 
 The RTL DVB kernel modules must first be blacklisted on the Docker host. RTL-SDR itself is not required on the Docker host. This can be accomplished using the following commands:
 
