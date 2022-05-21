@@ -14,7 +14,7 @@ No scrambling or interleaving is used in the transmission. It was decided this w
 * Modulation: 2-FSK
 * Baud Rate: Ideally 115.2k, however thanks to the RPi's UART module it's actually 115177 baud.
 
-As we are using the RPi's UART to modulate the radio IC in direct-asynchronous mode, this means we are unfortunately transmitting each byte described below with RS232 framing. This means our byte is actually encoded as: `0 LSB ... MSB 1`, and we have a 20% overhead. This is certainly non-idea, but did provide a very easy way of building a functional FSK transmitter.
+As we are using the RPi's UART to modulate the radio IC in direct-asynchronous mode, this means we are unfortunately transmitting each byte described below with RS232 framing. This means our byte is actually encoded as: `0 LSB ... MSB 1`, and we have a 20% overhead. This is certainly non-ideal, but did provide a very easy way of building a functional high-speed FSK transmitter.
 
 The theoretical user data rate through the Wenet link (after packet framing and FEC) ends up being approximately 9kB/s.
 
