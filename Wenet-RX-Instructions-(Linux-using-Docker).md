@@ -11,7 +11,7 @@ Wenet requires a RTLSDR to receive the transmitted signal, and of course some so
 Other SDRs with open-source APIs may be supported in the future...
 
 ### 1.2. Antenna
-Wenet transmissions are usually found on the upper half of the amateur 70cm band, with the nominal frequency used in South Australia being 443.5 MHz. Depending on your distance from the Wenet transmitter, you will need some antenna gain for reliable reception. For best reception, a 5-element yagi works well. These are available commercially from places like [Arrow Antennas](https://www.arrowantennas.com/arrowii/440-5ii.html), or you could [build one yourself out of tape measure and PVC pipe](https://w6nbc.com/articles/2011-12QSTtapemeasure.pdf).
+Wenet transmissions are usually found on the upper half of the amateur 70cm band, with the nominal frequency used in South Australia being 443.5 MHz, and 441.2 MHz in Victoria. Depending on your distance from the Wenet transmitter, you will need some antenna gain for reliable reception. For best reception, a 5-element yagi works well. These are available commercially from places like [Arrow Antennas](https://www.arrowantennas.com/arrowii/440-5ii.html), or you could [build one yourself out of tape measure and PVC pipe](https://w6nbc.com/articles/2011-12QSTtapemeasure.pdf).
 
 ### 1.3. Preamplifier
 To achieve best receive performance, a preamplifier should be used between the RTLSDR and the antenna, ideally as close to the antenna feed-point as possible. Examples of suitable amplifiers include:
@@ -102,6 +102,7 @@ chmod +x start_docker.sh
 ```
 
 Modify the start_docker.script and update the fields within as appropriate. At the very least ensure you update your callsign!
+You may also need to adjust the receive frequency depending on the launch you are receiving.
 
 ### 3.2. Startup
 From within the `wenet` directory, run the image by running:
