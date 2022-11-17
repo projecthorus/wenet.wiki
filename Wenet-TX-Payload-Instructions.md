@@ -1,6 +1,8 @@
-Last Updated: 2022-03-19
+Last Updated: 2022-11-17
 
 This page documents the steps required to set up a Raspberry Pi (2A, Zero, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it.
+
+**WARNING - Wenet still depends on the Python PiCamera library, which is starting to be deprecated. For now support is still available in Raspbian bullseye, but I'll look into updating to whatever comes next.**
 
 NOTE: On Raspberry Pi units with Bluetooth (Pi 3, Pi Zero W), you will need to enable the pi3-disable-bt hardware overlay. Refer to [this guide](https://www.raspberrypi.org/documentation/configuration/uart.md) (about halfway down the page) for more information. In short, you will probably want to add the `dtoverlay=pi3-disable-bt` line to your `/boot/config.txt` file. 
 
@@ -61,7 +63,7 @@ $ gcc -fPIC -shared -o ldpc_enc.so ldpc_enc.c
 
 ## 2.3 Raspi-Config
 Run `sudo raspi-config`, and under Interfacing options, enable:
- * Camera
+ * Camera (This is called Legacy-Camera in Raspbian bullseye)
  * SPI
  * Serial (When prompted, set 'Enable Login Shell' to NO, and 'Serial Port Hardware Enabled' to YES.)
 
