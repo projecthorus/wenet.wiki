@@ -101,7 +101,8 @@ curl -o start_docker.sh https://raw.githubusercontent.com/projecthorus/wenet/mas
 chmod +x start_docker.sh
 ```
 
-Modify the start_docker.script and update the fields within as appropriate. At the very least ensure you update your callsign!
+**Modify the start_docker.script and update the fields within as appropriate. At the very least ensure you update your callsign!**
+
 You may also need to adjust the receive frequency depending on the launch you are receiving.
 
 ### 3.2. Startup
