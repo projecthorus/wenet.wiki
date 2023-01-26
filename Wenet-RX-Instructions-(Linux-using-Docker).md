@@ -147,7 +147,25 @@ $ docker pull ghcr.io/projecthorus/wenet:latest
 
 You must then start the container again using the `start_docker.sh` script.
 
+### 3.7. Starting Automatically on Boot
 
+To make Wenet start automatically on boot, add the line `--restart="always" \` to the start_docker.sh script, e.g.:
+```
+echo "Starting new Wenet instance..."
+docker run -d \
+	--name wenet \
+	-e MYCALL=$MYCALL \
+	-e RXFREQ=$RXFREQ \
+	-e GAIN=$GAIN \
+	-e BIAS=$BIAS \
+	-e BAUD_RATE=$BAUD_RATE \
+	-e OVERSAMPLING=$OVERSAMPLING \
+	-v ~/wenet/rx_images/:/opt/wenet/rx_images/ \
+	--device /dev/bus/usb \
+	-p 5003:5003 \
+        --restart="always" \
+	ghcr.io/projecthorus/wenet:latest
+```
 
-
+After you re-run `start_docker.sh` again, this will result in the wenet decoder starting on system boot.
 
