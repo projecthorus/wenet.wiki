@@ -81,7 +81,7 @@ The NTP config file (`/etc/ntp.conf`) then need to be edited, and the following 
 server 127.127.28.2 minpoll 4 maxpoll 4
 fudge 127.127.28.2 time1 0.09 flag1 1 refid PYTH stratum 2
 ```
-Restart NTPD using `sudo /etc/init.d/ntp restart`
+Restart NTPD using `sudo systemctl restart ntp`
 
 # 3. Testing
 ## 3.1 FSK Modulator
