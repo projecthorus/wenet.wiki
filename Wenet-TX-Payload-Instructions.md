@@ -1,8 +1,8 @@
-Last Updated: 2022-11-17
+Last Updated: 2023-10-8
 
 This page documents the steps required to set up a Raspberry Pi (2A, Zero, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it.
 
-**WARNING - Wenet still depends on the Python PiCamera library, which is starting to be deprecated. For now support is still available in Raspbian bullseye, but I'll look into updating to whatever comes next. There's some initial support for the PiCamera2 library now in this repository (wenet_picamera2_gps.py), though it should be treated as 'very beta'.**
+**WARNING - Wenet still depends on the Python PiCamera library, which is starting to be deprecated. For now support is still available in Raspbian bullseye, but I'll look into updating to whatever comes next. There's some initial support for the PiCamera2 library now in this repository (wenet_picamera2_gps.py), though it should be treated as 'very very beta'.**
 
 **IMPORTANT NOTE: On Raspberry Pi units with Bluetooth (Pi 3, Pi Zero W), you will need to enable the pi3-disable-bt hardware overlay.** Refer to [this guide](https://www.raspberrypi.org/documentation/configuration/uart.md) (about halfway down the page) for more information. In short, you will probably want to add the `dtoverlay=pi3-disable-bt` line to your `/boot/config.txt` file. 
 
@@ -12,21 +12,22 @@ The Wenet codebase currently supports using either a HopeRF RFM22B or a HopeRF [
 
 UpuTronics sells a suitable RFM98W Raspberry Pi shield, with shield sizes suitable for a [RPi2 Model A](https://store.uputronics.com/index.php?route=product/product&path=61&product_id=68), and a [Pi Zero/W](https://store.uputronics.com/index.php?route=product/product&path=61&product_id=99).  
 
-In both cases, the shield must be modified with the addition of a single wire, connecting the DIO2 pin (GPIO2 on the RFM98W) to the TXD pin (pin 8) on the Raspberry Pi's header. 
+In both cases, the shield must be modified with the addition of a single wire, connecting the DIO2 pin (GPIO2 on the RFM98W) to the TXD pin (pin 8) on the Raspberry Pi's header. We use this wire to modulate the RFM98W in 'direct asynchronous' 2-FSK mode.
 
 ![RFM98W Shield Modifications](https://github.com/projecthorus/wenet/raw/master/doc/rfm98w_shield_mods.jpg)
 
 The above image shows how this can be implemented on one of the UpuTronics shields. A length of re-work wire is used to join the two pins, and is held down with silicone.
 
 ## 1.2 Camera
-The Wenet code is intended to be used with a PiCamera. Both the v1 and v2 cameras, both with IR and no IR sensor, have been used and work well.
+The Wenet code is intended to be used with a PiCamera. Both the v1, v2 and HQ cameras have been used and work well.
 
-There is some [partially working code](https://github.com/projecthorus/wenet/blob/master/tx/WenetFSWebcam.py) to use the [fswebcam](https://github.com/fsphil/fswebcam) utility to capture images from a USB webcam, but this is not recommended.
 
 ## 1.3 GPS Unit (Optional)
-The Wenet transmitter code can optionally get payload position information from a uBlox GPS module (accessed via USB-Serial), and overlay the position on the downlinked image. 
+The Wenet transmitter code can optionally get payload position information from a uBlox GPS module (accessed via USB-Serial), and overlay the position on the downlinked image. This *must* be a uBlox module, as we use uBlox protocol to ensure the module is in airborne mode.
 
-USB-connected uBlox GPS units are available fairly cheaply on eBay, under the name 'VK-172 G-mouse'. These have a uBlox 7 chipset (or at least a very good clone of one...) and have been tested up to 37km altitude. They appear as an ACM serial device, and later on in the setup process a udev rule is added to provide a symlink to the serial port at /dev/ublox.  
+USB-connected uBlox GPS units are available fairly cheaply on eBay, under the name 'VK-172 G-mouse'. These have a uBlox 7 chipset (or at least a very good clone of one...) and have been tested up to 37km altitude. They appear as an ACM serial device, and later on in the setup process a udev rule is added to provide a symlink to the serial port at /dev/ublox.
+
+Mount them away from everything else in your payload box (especially the camera cables!) to avoid GPS lock issues due to RFI.
 
 # 2. Software Installation
 
