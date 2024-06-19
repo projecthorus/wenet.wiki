@@ -104,6 +104,8 @@ $ python3 init_rfm98w.py --frequency <freq>
 ```
 Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence, though it's possibly to run this with even a Foundation level license.
 
+Depending on your LoRa shield, your module might be using a different chip-select line than the default (CE0). To select the other chip-select line, you can add `--spidevice 1` to the command above. Note that you will also need to add this in any startup scripts you might use later.
+
 A carrier should now be transmitted a bit above the supplied frequency.
 
 We can now start transmitting the test images using:
