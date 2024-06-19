@@ -33,6 +33,8 @@ Mount them away from everything else in your payload box (especially the camera 
 
 Install the required dependencies from apt-get using:
 ```
+$ sudo apt-get update
+$ sudo apt-get upgrade
 $ sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick
 ```
 
