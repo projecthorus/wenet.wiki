@@ -146,8 +146,9 @@ The `tx_picam_gps.py` Python script will automatically capture images and GPS da
 
 The [`start_tx.sh`](https://github.com/projecthorus/wenet/blob/master/start_tx.sh) script in `~/wenet` is designed to be run from /etc/rc.local on boot, and starts up the radio and the tx_picam_gps.py script. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary. 
 
-You can then add the following line into /etc/rc.local  (just before the `exit 0` line) to start it at boot:
+You can then add the following lines into /etc/rc.local  (just before the `exit 0` line) to start it at boot:
 ```
+sleep 30
 /home/pi/wenet/start_tx.sh &
 ```
 
