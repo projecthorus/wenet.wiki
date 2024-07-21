@@ -35,7 +35,20 @@ As the Wenet receiver interface is now browser-based, your Linux installation wi
 
 ## 2. Software Dependencies
 
-### 2.1. Installing Docker
+### 2.1. Installing Raspbian (RPi computers only)
+If using a Raspberry Pi (3B+ or 4 recommended), I highly recommend installing Raspberry Pi OS using the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). This lets you pre-configure the OS with various settings. Some settings I recommend you change include:
+* Enable SSH and set a username and password.
+* Configure your WiFi details (note that if you are going to operate portable, you might need to set this to a mobile hotspot network!)
+
+If running a Pi 3B+ or newer, use the "Raspberry Pi OS (64-bit)" or "Raspberry Pi OS Lite (64-bit)" (if only accessing the RPi via a network) versions. The latest Wenet images (as of 2024-07-21) have been confirmed to work on the latest Raspberry Pi OS version (Bookworm). 
+
+Once you've logged into the Pi for the first time (either via screen/keyboard/mouse or via SSH), ensure all your system packages are up to date by opening a terminal and running:
+```sh
+sudo apt-get update
+sudo apt-get upgrade
+```
+
+### 2.2. Installing Docker
 It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If you already have Docker installed, then hopefully you already know what you're doing here!
 
 A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
@@ -56,9 +69,9 @@ To be able to run `docker` commands as your non-root user (recommended), run:
 sudo usermod -aG docker $(whoami)
 ```
 
-You will need to logout and log back in afterwards to pick up the changes to group membership.
+You will need to logout and log back in afterwards to pick up the changes to group membership (you can check this by running `groups`).
 
-### 2.2. Testing the Docker Install
+### 2.3. Testing the Docker Install
 After logging out and back in, test that docker is available by running:
 ```sh
 docker version
@@ -80,7 +93,7 @@ Server: Docker Engine - Community
 If you don't see the server section then you likely haven't give your user the correct permissions (see above).
 
 
-### 2.3. RTL-SDR Kernel Blacklisting
+### 2.4. RTL-SDR Kernel Blacklisting
 
 The RTL DVB kernel modules must first be blacklisted on the Docker host. RTL-SDR itself is not required on the Docker host. This can be accomplished using the following commands:
 
@@ -90,6 +103,8 @@ sudo modprobe -r dvb_usb_rtl28xxu
 ```
 
 If the `modprobe -r` command errors, a reboot may be required to unload the module.
+
+At this point it's recommended to disconnect and re-connect your RTLSDR, if it's already plugged in.
 
 ## 3. Configuring and Starting up the Docker Image
 
@@ -108,7 +123,7 @@ chmod +x start_docker.sh
 You may also need to adjust the receive frequency depending on the launch you are receiving.
 
 ### 3.2. Startup
-From within the `wenet` directory, run the image by running:
+With your RTLSDR plugged in, from within the `wenet` directory, run the image by running:
 ```sh
 $ ./start_docker.sh 
 ```
