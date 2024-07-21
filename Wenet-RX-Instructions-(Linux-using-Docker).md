@@ -1,8 +1,10 @@
-Last Updated: 2022-03-12
+Last Updated: 2024-07-21
 
-The current simplest way of setting up a Wenet receiver station is to use the [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image. This avoids the need to build dependencies, and lets you get into receiving quickly. Wenet Docker images are available for the majority of Linux platforms. Unfortunately we cannot support Windows or OSX at this time.
+The current simplest way of setting up a Wenet receiver station is to use the [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image. This avoids the need to build dependencies, and lets you get into receiving quickly. Wenet Docker images are available for the majority of Linux platforms. Unfortunately we cannot provide docker images for Windows or OSX at this time
 
 A huge thanks to [Steven Honson](https://github.com/snh) for setting up the Docker containers and making this all possible!
+
+Please contact me at vk5qi (at) rfhead.net if you have any issues with these instructions.
 
 ## 1. Hardware Required
 ### 1.1. Receiver - RTLSDR
@@ -129,7 +131,7 @@ The main image display in the centre of the page will update as image packets ar
 ### 3.4. Accessing Received Images
 To see live image data received by all the receivers of a flight, visit https://ssdv.habhub.org/
 
-Images received just by your station are available in the `wenet/rx_images` directory.
+Images received by just your station are available in the `wenet/rx_images` directory.
 
 ### 3.5. Stopping / Restarting
 The container can be stopped by running:
