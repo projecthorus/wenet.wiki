@@ -1,4 +1,4 @@
-Last Updated: 2023-10-8
+Last Updated: 2024-07-21
 
 This page documents the steps required to set up a Raspberry Pi (2A, Zero, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it.
 
@@ -132,27 +132,61 @@ $ python3 WenetPiCam.py YOURCALL
 Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator.
 
 # 3.4 Setting the Focus
+You can get a 'live' video stream from your camera over a network by using the `raspivid` utility, which can be started with:
 ```
 $ raspivid -t 0 -l -o tcp://0.0.0.0:3333
 ```
-VLC: tcp/h264://your.pi.ip.address:3333
+
+Access the stream by opening VideoLan Player (VLC) and opening a network address of: `tcp/h264://your.pi.ip.address:3333`
 
 # 3.5 Hardware Watchdog
-
+If you're worried about Raspbian locking up, you can setup a hardware watchdog. Some information on this is available here: 
 https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
 
-# 4. Setup for Automatic Transmissions
-The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. Note that this needs to be run as root, as it will try and write into NTPD shared memory by default to set the system time.
+# 4. Setup for Automatic Transmissions using systemd
+The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. Note that this needs to be run as root, as it will try and write into NTPD shared memory by default to set the system time, or as a fallback, will just use `timedatectl` to set the system time on first GPS lock.
 
-The [`start_tx.sh`](https://github.com/projecthorus/wenet/blob/master/start_tx.sh) script in `~/wenet` is designed to be run from /etc/rc.local on boot, and starts up the radio and the tx_picam_gps.py script. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary. 
+The [`start_tx_systemd.sh`](https://github.com/projecthorus/wenet/blob/master/start_tx_systemd.sh) script in `~/wenet` is designed to be started up by systemd on boot, and will enable and configure the radio module, then start `tx_picam_gps.py`. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary, and any changes as needed as described in the script.
 
-You can then add the following lines into /etc/rc.local  (just before the `exit 0` line) to start it at boot:
+The systemd service file ( [`wenet_tx.service`](https://github.com/projecthorus/wenet/blob/master/wenet_tx.service)) shouldn't need any changes if you are running as the 'pi' user. If you're running as a different user, you will probably need to change the paths (/home/pi/wenet) in the .service file. 
+
+Install the systemd service file using:
 ```
-sleep 30
-/home/pi/wenet/start_tx.sh &
+$ sudo cp wenet_tx.service /etc/systemd/system/
+```
+
+Test it using:
+```
+$ sudo systemctl start wenet_tx
+```
+... which will start up the wenet transmitter, and start capturing and sending images. Confirm you can receive this using a local Wenet receiver. 
+
+The Wenet transmit process will by default write any log output to `/home/pi/wenet/tx/debug.log` (this output mirrors the text messages which are also transmitted through the Wenet downlink). You can follow this log by running:
+```
+$ tail -f /home/pi/wenet/tx/debug.log
+
+2024-07-21T05:25:29.238885,TXing Text Message #238: PiCam Debug: Capturing Image 1 of 5
+2024-07-21T05:25:30.371565,TXing Text Message #239: PiCam Debug: Capturing Image 2 of 5
+2024-07-21T05:25:31.473176,TXing Text Message #240: PiCam Debug: Capturing Image 3 of 5
+2024-07-21T05:25:32.777074,TXing Text Message #241: PiCam Debug: Capturing Image 4 of 5
+2024-07-21T05:25:33.903736,TXing Text Message #242: PiCam Debug: Capturing Image 5 of 5
+2024-07-21T05:25:35.170286,TXing Text Message #243: PiCam Debug: Choosing Best Image.
+2024-07-21T05:25:35.190281,TXing Text Message #244: PiCam Debug: Copying image to storage with filename ./tx_images//20240721-042529Z_picam.jpg
+2024-07-21T05:25:35.370014,TXing Text Message #245: PiCam Debug: Running Image Post-Processing
+2024-07-21T05:25:35.376563,TXing Text Message #246: Adding overlays to image.
+... many more lines
+```
+
+To start the wenet_tx service on boot, run:
+```
+$ sudo systemctl enable wenet_tx
+```
+Note that it will take ~30-40 seconds after boot for transmissions to start. 
+
+If for whatever reason you need to stop the transmitter processes, you can run:
+```
+$ sudo systemctl stop wenet_tx
 ```
 
 Some further configuration may be required depending on your payload setup. The main things you may want to change are the capture & transmit resolutions, and whether horizontal/vertical flip is used (depends on your camera orientation). These settings are all around [line 138](https://github.com/projecthorus/wenet/blob/master/tx/tx_picam_gps.py#L138). 
-
-You should now be able to reboot the Raspberry Pi, and have it transmit images automatically!
 
