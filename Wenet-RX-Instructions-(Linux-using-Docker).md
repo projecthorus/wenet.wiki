@@ -8,7 +8,7 @@ Please contact me at vk5qi (at) rfhead.net if you have any issues with these ins
 
 ## 1. Hardware Required
 ### 1.1. Receiver - RTLSDR
-Wenet requires a RTLSDR to receive the transmitted signal, and of course some sort of antenna suited to the operating band (usually the 70cm amateur radio band). We highly recommend the ['v3' rtl-sdr.com](www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/) dongles.
+Wenet requires a RTLSDR to receive the transmitted signal, and of course some sort of antenna suited to the operating band (usually the 70cm amateur radio band). We highly recommend the ['v3' rtl-sdr.com](www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/) dongles. (The v4 dongles *may* work, but have not been tested!)
 
 Other SDRs with open-source APIs may be supported in the future...
 
