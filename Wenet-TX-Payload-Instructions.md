@@ -10,6 +10,7 @@ This page documents the steps required to set up a Raspberry Pi (2A, Zero, ZeroW
 ## 1.1 Radio Module
 The Wenet codebase currently supports using either a HopeRF RFM22B or a HopeRF [RFM98W](http://www.hoperf.com/upload/rf/RFM95_96_97_98W.pdf) radio module as the FSK modulator. The RFM22B is now obsolete, so the RFM98W option is probably better. 
 
+### UpuTronics Shields
 UpuTronics sells a suitable RFM98W Raspberry Pi shield, with shield sizes suitable for a [RPi2 Model A](https://store.uputronics.com/index.php?route=product/product&path=61&product_id=68), and a [Pi Zero/W](https://store.uputronics.com/index.php?route=product/product&path=61&product_id=99).  
 
 In both cases, the shield must be modified with the addition of a single wire, connecting the DIO2 pin (GPIO2 on the RFM98W) to the TXD pin (pin 8) on the Raspberry Pi's header. We use this wire to modulate the RFM98W in 'direct asynchronous' 2-FSK mode.
@@ -17,6 +18,12 @@ In both cases, the shield must be modified with the addition of a single wire, c
 ![RFM98W Shield Modifications](https://github.com/projecthorus/wenet/raw/master/doc/rfm98w_shield_mods.jpg)
 
 The above image shows how this can be implemented on one of the UpuTronics shields. A length of re-work wire is used to join the two pins, and is held down with silicone.
+
+### Adafruit Shields
+Adafruit also sell a [suitable shield](https://www.adafruit.com/product/4075) which is known to work with Wenet. Make sure you buy the "LoRa RFM96W 433 MHz" version. This board also has easier to solder pads for connecting the RPi TX line to the DIO2 input on the module. See the following diagram for details on what has to be connected:
+
+![4075-06](https://github.com/user-attachments/assets/35345c31-974c-401f-913c-0a21919ad8d7)
+
 
 ## 1.2 Camera
 The Wenet code is intended to be used with a PiCamera. Both the v1, v2 and HQ cameras have been used and work well.
