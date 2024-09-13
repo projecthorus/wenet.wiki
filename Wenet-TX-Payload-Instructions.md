@@ -20,7 +20,9 @@ In both cases, the shield must be modified with the addition of a single wire, c
 The above image shows how this can be implemented on one of the UpuTronics shields. A length of re-work wire is used to join the two pins, and is held down with silicone.
 
 ### Adafruit Shields
-Adafruit also sell a [suitable shield](https://www.adafruit.com/product/4075) which is known to work with Wenet. Make sure you buy the "LoRa RFM96W 433 MHz" version. This board also has easier to solder pads for connecting the RPi TX line to the DIO2 input on the module. See the following diagram for details on what has to be connected:
+Adafruit also sell a [suitable shield](https://www.adafruit.com/product/4075) which is known to work with Wenet. Make sure you buy the "LoRa RFM96W 433 MHz" version. This board also has easier to solder pads for connecting the RPi TX line to the DIO2 input on the module. Note that this board uses SPI CE1, which will need to be configured later.
+
+See the following diagram for details on what has to be connected on the board for Wenet operation:
 
 ![4075-06](https://github.com/user-attachments/assets/35345c31-974c-401f-913c-0a21919ad8d7)
 
