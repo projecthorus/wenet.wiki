@@ -88,9 +88,8 @@ Run `sudo raspi-config`, and under Interfacing options, enable:
  * Serial (When prompted, set 'Enable Login Shell' to NO, and 'Serial Port Hardware Enabled' to YES.)
 
 ## 2.4 Raspberry Pi Boot / Overlay Settings
-Edit `/boot/config.txt` and add the following lines at the end:
+Edit `/boot/config.txt` (e.g. `sudo nano /boot/config.txt` and add the following lines at the end as required.
 
-TODO - recommendations on this.
 For Pi Zero W, Pi 3 and other RPis with bluetooth, we need to add:
 ```
 dtoverlay=pi3-disable-bt
@@ -101,7 +100,6 @@ We may also need to under-clock the CPU to avoid `Oops - undefined instruction: 
 ```
 arm_freq=700
 ```
-
 Reboot for these changes to take effect.
 
 ## 2.5 GPS-NTPD Sync (Optional)
@@ -148,18 +146,21 @@ Hopefully images will start appearing on your Wenet receiver! If you're not seei
 To check that the RPi can communicate with an attached uBlox GPS unit, run:
 ```
 $ cd ~/wenet/tx
-$ python3 ublox.py --ntp /dev/ublox
+$ python3 ublox.py /dev/ublox
 ```
 A large amount of JSON objects should be written to the terminal, containing the various GPS parameters (latitude, longitude, time, etc)
 
-If you set up NTPD earlier, you can run `ntpq -p`, and you should see a `SHM(2)` entry in the list of NTP peers.
+If you set up NTPD earlier, you can add `--ntp` before `/dev/ublox`, and then in a different terminal run `ntpq -p`. You should see a `SHM(2)` entry in the list of NTP peers. A `*` next to the SSH(2) entry indicates that this source is being used as the primary time source.
 
 ## 3.3 Pi Camera Check
-The [`WenetPiCam.py`](https://github.com/projecthorus/wenet/blob/master/tx/WenetPiCam.py#L302) file contains a test script which will capture and transmit images. This can be run with:
+We can start up a basic version of the image transmission script to check communication with the camera and general transmissions are OK.
 ```
-$ python3 WenetPiCam.py YOURCALL
+$ cd ~/wenet/tx
+$ sudo python3 tx_picamera2_gps.py --rfm98w 0 --frequency <freq> YOURCALL
 ```
-Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator.
+(It's unfortunately easier to run these scripts as sudo from now on, as some of them need to set system time.)
+
+Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator. To exit, Ctrl-C (might need to do this a few times.. sometimes things get stuck!)
 
 # 3.4 Setting the Focus
 You can get a 'live' video stream from your camera over a network by using the `raspivid` utility, which can be started with:
@@ -174,9 +175,9 @@ If you're worried about Raspbian locking up, you can setup a hardware watchdog. 
 https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
 
 # 4. Setup for Automatic Transmissions using systemd
-The `tx_picam_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. Note that this needs to be run as root, as it will try and write into NTPD shared memory by default to set the system time, or as a fallback, will just use `timedatectl` to set the system time on first GPS lock.
+The `tx_picamera2_gps.py` Python script will automatically capture images and GPS data, overlay GPS position information at the top of the image, and transmit images. Note that this needs to be run as root, as it will try and write into NTPD shared memory by default to set the system time, or as a fallback, will just use `timedatectl` to set the system time on first GPS lock.
 
-The [`start_tx_systemd.sh`](https://github.com/projecthorus/wenet/blob/master/start_tx_systemd.sh) script in `~/wenet` is designed to be started up by systemd on boot, and will enable and configure the radio module, then start `tx_picam_gps.py`. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary, and any changes as needed as described in the script.
+The `start_tx.sh` script in `~/wenet` is designed to be started up by systemd on boot, and will enable and configure the radio module, then start `tx_picamera2_gps.py`. Edit this file and adjust the MYCALL and TXFREQ parameters as necessary, and any other changes as needed as described in the script.
 
 The systemd service file ( [`wenet_tx.service`](https://github.com/projecthorus/wenet/blob/master/wenet_tx.service)) shouldn't need any changes if you are running as the 'pi' user. If you're running as a different user, you will probably need to change the paths (/home/pi/wenet) in the .service file. 
 
@@ -191,7 +192,12 @@ $ sudo systemctl start wenet_tx
 ```
 ... which will start up the wenet transmitter, and start capturing and sending images. Confirm you can receive this using a local Wenet receiver. 
 
-The Wenet transmit process will by default write any log output to `/home/pi/wenet/tx/debug.log` (this output mirrors the text messages which are also transmitted through the Wenet downlink). You can follow this log by running:
+You can look at the systemd log output by running:
+```
+$ sudo journalctl -f -u wenet_tx
+```
+
+The Wenet transmit process will also by default write any log output to `/home/pi/wenet/tx/debug.log` (this output mirrors the text messages which are also transmitted through the Wenet downlink). You can follow this log by running:
 ```
 $ tail -f /home/pi/wenet/tx/debug.log
 
