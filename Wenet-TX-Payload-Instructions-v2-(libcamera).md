@@ -47,7 +47,7 @@ Install the required dependencies from apt-get using:
 ```console
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick --no-install-recommends
+sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts --no-install-recommends
 ```
 
 ## 2.1 SSDV
@@ -89,6 +89,7 @@ Run `sudo raspi-config`, and under Interfacing options, enable:
 
 ## 2.4 Raspberry Pi Boot / Overlay Settings
 Edit `/boot/config.txt` (e.g. `sudo nano /boot/config.txt` and add the following lines at the end as required.
+Note that on Bookworm this file is now `/boot/firmware/config.txt`
 
 For Pi Zero W, Pi 3 and other RPis with bluetooth, we need to add:
 ```
