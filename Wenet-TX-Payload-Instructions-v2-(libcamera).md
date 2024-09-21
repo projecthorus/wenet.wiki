@@ -44,42 +44,42 @@ Mount them away from everything else in your payload box (especially the camera 
 # 2. Software Installation
 
 Install the required dependencies from apt-get using:
-```
-$ sudo apt-get update
-$ sudo apt-get upgrade
-$ sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick
+```console
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick
 ```
 
 ## 2.1 SSDV
 We need fsphil's ['slow-scan digital video'](https://github.com/fsphil/ssdv) compression utility available on the system. From the home directory, run:
-```
-$ git clone https://github.com/fsphil/ssdv.git
-$ cd ssdv 
-$ make
-$ sudo make install
+```console
+git clone https://github.com/fsphil/ssdv.git
+cd ssdv 
+make
+sudo make install
 ```
 
 ## 2.2 Downloading Wenet
 Run:
-```
-$ cd
-$ git clone https://github.com/projecthorus/wenet.git
-$ sudo cp ~/wenet/tx/99-usb-serial.rules /etc/udev/rules.d/
+```console
+cd
+git clone https://github.com/projecthorus/wenet.git
+sudo cp ~/wenet/tx/99-usb-serial.rules /etc/udev/rules.d/
 ```
 In turn, this:
  * Grabs a copy of the Wenet git repository
  * Copies udev rules to be able to easily access a uBlox GPS unit at /dev/ublox
 
 **Until the libcamera changes are merged into the main branch, you will need to checkout the testing branch:**
-```
-$ cd ~/wenet
-$ git checkout rfm98w_packettx
+```console
+cd ~/wenet
+git checkout rfm98w_packettx
 ```
 
 Finally, we need to compile the LDPC Encoding library:
-```
-$ cd ~/wenet/tx/
-$ gcc -fPIC -shared -o ldpc_enc.so ldpc_enc.c
+```console
+cd ~/wenet/tx/
+gcc -fPIC -shared -o ldpc_enc.so ldpc_enc.c
 ```
 
 ## 2.3 Raspi-Config
@@ -106,9 +106,9 @@ Reboot for these changes to take effect.
 If required, the attached GPS unit can be used to synchronise the system clock, via NTPd's [Shared Memory Interface](http://doc.ntp.org/4.2.8/drivers/driver28.html).
 
 To use this, we need to grab the ntpdshm python library from pip, and also install the NTPD server:
-```
-$ sudo apt-get install ntp
-$ sudo pip3 install ntpdshm
+```console
+sudo apt-get install ntp
+sudo pip3 install ntpdshm
 ```
 
 The NTP config file (`/etc/ntp.conf`) then need to be edited, and the following lines added at the end of the file:
@@ -123,16 +123,16 @@ Restart NTPD using `sudo systemctl restart ntp`
 This section assumes you have a [Wenet Receiver](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Linux-using-Docker)) available. 
 
 Before testing with a camera, is is useful to transmit some test images to check the FSK modulator is working. The `test_images` directory contains a set of test images that you can transmit. Run:
-```
-$ cd ~/wenet/test_images
-$ python3 compress_test_images.py
+```console
+cd ~/wenet/test_images
+python3 compress_test_images.py
 ```
 This will produce SSDV-compressed versions of the JPEG images, and may take a few minutes to run (depending on the RPi board in use).
 
 Now, we need to start up the radio module:
-```
-$ cd ~/wenet/tx
-$ python3 tx_test_images.py --rfm98w 0 --frequency <freq>
+```console
+cd ~/wenet/tx
+python3 tx_test_images.py --rfm98w 0 --frequency <freq>
 ```
 Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence, though it's possible to run this with even a Foundation level license.
 
@@ -144,9 +144,9 @@ Hopefully images will start appearing on your Wenet receiver! If you're not seei
 
 ## 3.2 GPS Check
 To check that the RPi can communicate with an attached uBlox GPS unit, run:
-```
-$ cd ~/wenet/tx
-$ python3 ublox.py /dev/ublox
+```console
+cd ~/wenet/tx
+python3 ublox.py /dev/ublox
 ```
 A large amount of JSON objects should be written to the terminal, containing the various GPS parameters (latitude, longitude, time, etc)
 
@@ -154,9 +154,9 @@ If you set up NTPD earlier, you can add `--ntp` before `/dev/ublox`, and then in
 
 ## 3.3 Pi Camera Check
 We can start up a basic version of the image transmission script to check communication with the camera and general transmissions are OK.
-```
-$ cd ~/wenet/tx
-$ sudo python3 tx_picamera2_gps.py --rfm98w 0 --frequency <freq> YOURCALL
+```console
+cd ~/wenet/tx
+sudo python3 tx_picamera2_gps.py --rfm98w 0 --frequency <freq> YOURCALL
 ```
 (It's unfortunately easier to run these scripts as sudo from now on, as some of them need to set system time.)
 
@@ -164,8 +164,8 @@ Debug information on the scripts current actions will be written to the terminal
 
 # 3.4 Setting the Focus
 You can get a 'live' video stream from your camera over a network by using the `raspivid` utility, which can be started with:
-```
-$ raspivid -t 0 -l -o tcp://0.0.0.0:3333
+```console
+raspivid -t 0 -l -o tcp://0.0.0.0:3333
 ```
 
 Access the stream by opening VideoLan Player (VLC) and opening a network address of: `tcp/h264://your.pi.ip.address:3333`
@@ -182,24 +182,24 @@ The `start_tx.sh` script in `~/wenet` is designed to be started up by systemd on
 The systemd service file ( [`wenet_tx.service`](https://github.com/projecthorus/wenet/blob/master/wenet_tx.service)) shouldn't need any changes if you are running as the 'pi' user. If you're running as a different user, you will probably need to change the paths (/home/pi/wenet) in the .service file. 
 
 Install the systemd service file using:
-```
-$ sudo cp wenet_tx.service /etc/systemd/system/
+```console
+sudo cp wenet_tx.service /etc/systemd/system/
 ```
 
 Test it using:
-```
-$ sudo systemctl start wenet_tx
+```console
+sudo systemctl start wenet_tx
 ```
 ... which will start up the wenet transmitter, and start capturing and sending images. Confirm you can receive this using a local Wenet receiver. 
 
 You can look at the systemd log output by running:
-```
-$ sudo journalctl -f -u wenet_tx
+```console
+sudo journalctl -f -u wenet_tx
 ```
 
 The Wenet transmit process will also by default write any log output to `/home/pi/wenet/tx/debug.log` (this output mirrors the text messages which are also transmitted through the Wenet downlink). You can follow this log by running:
-```
-$ tail -f /home/pi/wenet/tx/debug.log
+```console
+tail -f /home/pi/wenet/tx/debug.log
 
 2024-07-21T05:25:29.238885,TXing Text Message #238: PiCam Debug: Capturing Image 1 of 5
 2024-07-21T05:25:30.371565,TXing Text Message #239: PiCam Debug: Capturing Image 2 of 5
@@ -214,14 +214,14 @@ $ tail -f /home/pi/wenet/tx/debug.log
 ```
 
 To start the wenet_tx service on boot, run:
-```
-$ sudo systemctl enable wenet_tx
+```console
+sudo systemctl enable wenet_tx
 ```
 Note that it will take ~30-40 seconds after boot for transmissions to start. 
 
 If for whatever reason you need to stop the transmitter processes, you can run:
-```
-$ sudo systemctl stop wenet_tx
+```console
+sudo systemctl stop wenet_tx
 ```
 
 Some further configuration may be required depending on your payload setup. The main things you may want to change are the capture & transmit resolutions, and whether horizontal/vertical flip is used (depends on your camera orientation).
