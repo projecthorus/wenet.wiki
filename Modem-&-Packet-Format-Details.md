@@ -71,6 +71,18 @@ n | 1 | uint8 | Number of SVs used in solution
 n | 1 | uint8 | GPS Fix State (0 - No fix, 3 = 3D Fix)
 n | 1 | uint8 | Dynamic model used in solution (0 = 'Portable', 6 = 'Airborne 1G')
 
+Proposed additional fields:
+Offset |Length |Data Type |Description |
+--------|--------|-----------|-------------|
+n | 4 | float32 | Radio Temperature (˚C)
+n | 4 | float32 | RPi CPU Temperature (˚C)
+n | 2 | int16 | RPi Clock Frequency (MHz)
+n | 4 | float32 | RPi Load average (1 min)
+n | 4 | float32 | RPi Load average (5 min)
+n | 4 | float32 | RPi Load average (15 min)
+
+
+
 ### 0x02 - Orientation Telemetry
 SHSSP flight specific packet, refer [here](https://docs.google.com/document/d/12230J1X3r2-IcLVLkeaVmIXqFeo3uheurFakElIaPVo/edit?usp=sharing) for details. Provided live orientation information from a BNO055 orientation sensor.
 
