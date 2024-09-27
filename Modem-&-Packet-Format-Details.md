@@ -80,6 +80,7 @@ n | 2 | uint16 | RPi Clock Frequency (MHz)
 n | 4 | float32 | RPi Load average (1 min)
 n | 4 | float32 | RPi Load average (5 min)
 n | 4 | float32 | RPi Load average (15 min)
+n | 4 | float32 | RPi Disk usage (%, of partition Wenet is running under)
 
 
 
