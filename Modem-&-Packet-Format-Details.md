@@ -76,7 +76,7 @@ Offset |Length |Data Type |Description |
 --------|--------|-----------|-------------|
 n | 4 | float32 | Radio Temperature (˚C)
 n | 4 | float32 | RPi CPU Temperature (˚C)
-n | 2 | int16 | RPi Clock Frequency (MHz)
+n | 2 | uint16 | RPi Clock Frequency (MHz)
 n | 4 | float32 | RPi Load average (1 min)
 n | 4 | float32 | RPi Load average (5 min)
 n | 4 | float32 | RPi Load average (15 min)
