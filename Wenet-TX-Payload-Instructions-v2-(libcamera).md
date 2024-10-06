@@ -176,7 +176,7 @@ Debug information on the scripts current actions will be written to the terminal
 # 3.4 Setting the Focus
 You can get a 'live' video stream from your camera over a network by using the `raspivid` utility, which can be started with:
 ```console
-raspivid -t 0 -l -o tcp://0.0.0.0:3333
+libcamera-vid -t 0 -l -o tcp://0.0.0.0:3333 --width 1920 --height 1080
 ```
 
 Access the stream by opening VideoLan Player (VLC) and opening a network address of: `tcp/h264://your.pi.ip.address:3333`
