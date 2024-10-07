@@ -70,10 +70,6 @@ n | 4 | float32 | Ascent/Descent rate (m/s)
 n | 1 | uint8 | Number of SVs used in solution
 n | 1 | uint8 | GPS Fix State (0 - No fix, 3 = 3D Fix)
 n | 1 | uint8 | Dynamic model used in solution (0 = 'Portable', 6 = 'Airborne 1G')
-
-Proposed additional fields:
-Offset |Length |Data Type |Description |
---------|--------|-----------|-------------|
 n | 4 | float32 | Radio Temperature (˚C)
 n | 4 | float32 | RPi CPU Temperature (˚C)
 n | 2 | uint16 | RPi Clock Frequency (MHz)
@@ -81,6 +77,7 @@ n | 4 | float32 | RPi Load average (1 min)
 n | 4 | float32 | RPi Load average (5 min)
 n | 4 | float32 | RPi Load average (15 min)
 n | 4 | float32 | RPi Disk usage (%, of partition Wenet is running under)
+n | 4 | float32 | Lens Position (Autofocus-enabled cameras only, set to -999 otherwise)
 
 
 
