@@ -257,7 +257,47 @@ We will make a directory to store a startup script, and to save received images 
 ```sh
 mkdir -p ~/wenet/rx_images
 cd ~/wenet/
-curl -o docker-compose.yml https://raw.githubusercontent.com/projecthorus/wenet/master/docker-compose.yml
+```
+
+Create a docker-compose.yml file with these contents:
+```
+services:
+  wenet-1:
+    environment:
+      MYCALL: "CHANGEME"
+      RXFREQ: "443500000"
+      SDR_TYPE: "KA9Q"
+      DEVICE: "wenet-1-pcm.local"
+      GAIN: "0"
+      BIAS: "0"
+      BAUD_RATE: "115200"
+      OVERSAMPLING: "8"
+      IMAGE_PORT: "7890"
+      WEB_PORT: "5003"
+    volumes:
+      - ~/wenet/rx_images/:/opt/wenet/rx_images/
+      - /var/run/dbus:/var/run/dbus
+      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket
+    image: ghcr.io/projecthorus/wenet:latest
+    network_mode: "host"
+#  wenet-2:
+#    environment:
+#      MYCALL: "CHANGEME"
+#      RXFREQ: 441200000
+#      SDR_TYPE: "KA9Q"
+#      DEVICE: "wenet-2-pcm.local"
+#      GAIN: 0
+#      BIAS: 0
+#      BAUD_RATE: 115200
+#      OVERSAMPLING: 8
+#      IMAGE_PORT: 7892
+#      WEB_PORT: 5005
+#    volumes:
+#      - ~/wenet/rx_images/:/opt/wenet/rx_images/
+#      - /var/run/dbus:/var/run/dbus
+#      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket
+#    image: ghcr.io/projecthorus/wenet:latest
+#    network_mode: "host"
 ```
 
 **Modify the docker-compose.yml file and update the fields within as appropriate. At the very least ensure you update your callsign!**
