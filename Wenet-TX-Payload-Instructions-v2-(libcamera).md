@@ -101,16 +101,6 @@ We may also need to under-clock the CPU to avoid `Oops - undefined instruction: 
 arm_freq=700
 ```
 
-NOTE - If you are using one of ArduCam's IMX708 modules (e.g. [this one](https://www.arducam.com/product/arducam-12mp-imx708-fixed-focus-hdr-high-snr-camera-module-for-raspberry-pi/#)) the you will need to [add some entries](https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/12MP-IMX708/#arducam-autofocus-imx708-camera-module) into your config.txt file:
-```console
-sudo nano /boot/firmware/config.txt 
-#Find the line: camera_auto_detect=1, update it to:
-camera_auto_detect=0
-#Find the line: [all], add the following item under it:
-dtoverlay=imx708
-#Save and reboot.
-```
-
 Reboot for these changes to take effect.
 
 ## 2.5 GPS-NTPD Sync (Optional)
