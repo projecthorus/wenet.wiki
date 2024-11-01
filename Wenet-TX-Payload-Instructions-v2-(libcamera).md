@@ -112,7 +112,7 @@ sudo apt-get install ntp
 sudo pip3 install ntpdshm
 ```
 
-The NTP config file (`/etc/ntp.conf`) then need to be edited, and the following lines added at the end of the file:
+The NTP config file (`/etc/ntpsec/ntp.conf`) then need to be edited, and the following lines added at the end of the file:
 ```
 server 127.127.28.2 minpoll 4 maxpoll 4
 fudge 127.127.28.2 time1 0.09 flag1 1 refid PYTH stratum 2
