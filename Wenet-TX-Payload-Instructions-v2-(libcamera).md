@@ -298,3 +298,34 @@ dmesg shows:
 [18610.050098] ---[ end trace 0000000000000000 ]---
 [18610.050120] note: convert[4973] exited with irqs disabled
 ```
+
+# Other Notes
+
+## Power Consumption
+Using a PiCam v3, autofocus, a ublox 7 series USB GPS, and a RFM98W running 17 dBm output power. Also connected via Wifi.
+
+Pi Zero W 2:
+* Idle: 5V, avg 200mA
+* Transmitting: 5V, avg load 500mA, peaking 700ma
+
+20 min transmit time energy: 5V, 147 mAh
+start CPU temp: 40
+stop CPU temp: 55
+avg image encode time is 0.56s
+32 complete images received.
+Radio Temp: 35.0, CPU Temp: 54.2, CPU Speed: 700, Load Avg: 0.96, 0.88, 0.65,
+
+
+Pi Zero W:
+* Idle: 5V, avg 200mA
+* Transmitting: 5V, 430mA avg, peaking 570mA
+Radio Temp: 14.0, CPU Temp: 48.7, CPU Speed: 700, Load Avg: 3.11, 2.07, 1.06
+(weird radio temp report, don't trust this)
+Noting considerably longer time between packets, lots of dead time with no images sent.
+
+20 min transmit time energy: 5V, 133 mAh
+start CPU temp: 42.2
+stop CPU temp: 52-53
+avg image encode time is 4.3s
+6 complete images received.
+
