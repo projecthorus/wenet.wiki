@@ -101,6 +101,11 @@ We may also need to under-clock the CPU to avoid `Oops - undefined instruction: 
 arm_freq=700
 ```
 
+If using a PiCam v3, it's highly recommended to adjust the camera link frequency to move its harmonics away from the GPS L1 frequency. To do this, look for the line `camera_auto_detect=1` and comment it out. Then add the following line at the bottom of the file:
+```
+dtoverlay=imx708,link-frequency=447000000
+```
+
 Reboot for these changes to take effect.
 
 ## 2.5 GPS-NTPD Sync (Optional)
