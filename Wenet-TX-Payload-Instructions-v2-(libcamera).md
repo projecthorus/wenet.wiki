@@ -1,11 +1,8 @@
-Last Updated: 2024-09-15
+Last Updated: 2024-11-03
 
 **_NOTE: This page documents the new libcamera-based Wenet transmitter code. This is still in development, and should be considered experimental until a few successful flights have been performed._**
 
-This page documents the steps required to set up a Raspberry Pi (2A, 3, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it.
-
-
-**IMPORTANT NOTE: On Raspberry Pi units with Bluetooth (Pi 3, Pi Zero W), you will need to enable the pi3-disable-bt hardware overlay.** Refer to [this guide](https://www.raspberrypi.org/documentation/configuration/uart.md) (about halfway down the page) for more information. In short, you will probably want to add the `dtoverlay=pi3-disable-bt` line to your `/boot/config.txt` file. 
+This page documents the steps required to set up a Raspberry Pi (2A, 3, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
 
 # 1. Required Hardware
 ## 1.1 Radio Module
