@@ -69,7 +69,7 @@ In turn, this:
 **Until the libcamera changes are merged into the main branch, you will need to checkout the testing branch:**
 ```console
 cd ~/wenet
-git checkout rfm98w_packettx
+git checkout testing
 ```
 
 Finally, we need to compile the LDPC Encoding library:
