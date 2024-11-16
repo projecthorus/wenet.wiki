@@ -118,7 +118,9 @@ curl -o start_docker.sh https://raw.githubusercontent.com/projecthorus/wenet/mas
 chmod +x start_docker.sh
 ```
 
-**Modify the start_docker.script and update the fields within as appropriate. At the very least ensure you update your callsign!**
+**Note: To run the latest testing version, replace start_docker.sh with start_docker_testing.sh in the commands above, and in any other instances below.**
+
+**Modify the start_docker.sh script and update the fields within as appropriate. At the very least ensure you update your callsign!**
 
 You may also need to adjust the receive frequency depending on the launch you are receiving.
 
@@ -129,6 +131,8 @@ $ ./start_docker.sh
 ```
 
 The first time this is run, it will download the required docker images, this may take a few minutes.
+
+By default the Wenet docker image will start automatically on boot. See further below for information on how to disable this.
 
 You can check the status of the container by checking the logs:
 ```sh
@@ -164,25 +168,9 @@ $ docker pull ghcr.io/projecthorus/wenet:latest
 
 You must then start the container again using the `start_docker.sh` script.
 
-### 3.7. Starting Automatically on Boot
+### 3.7. Not Starting automatically on boot
+By default, the Wenet docker image will start automatically on boot. 
+If you do not want this to occur, you will need to modify the start_docker.sh scripts and remove the lines containing `--restart="always" \`
 
-To make Wenet start automatically on boot, add the line `--restart="always" \` to the start_docker.sh script, e.g.:
-```
-echo "Starting new Wenet instance..."
-docker run -d \
-	--name wenet \
-	-e MYCALL=$MYCALL \
-	-e RXFREQ=$RXFREQ \
-	-e GAIN=$GAIN \
-	-e BIAS=$BIAS \
-	-e BAUD_RATE=$BAUD_RATE \
-	-e OVERSAMPLING=$OVERSAMPLING \
-	-v ~/wenet/rx_images/:/opt/wenet/rx_images/ \
-	--device /dev/bus/usb \
-	-p 5003:5003 \
-        --restart="always" \
-	ghcr.io/projecthorus/wenet:latest
-```
-
-After you re-run `start_docker.sh` again, this will result in the wenet decoder starting on system boot.
+After you re-run `start_docker.sh` again, this will result in the wenet decoder not starting on system boot.
 
