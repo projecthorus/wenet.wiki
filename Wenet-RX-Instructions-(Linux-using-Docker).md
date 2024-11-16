@@ -165,6 +165,7 @@ Updating the docker image can be accomplished by running:
 ```
 $ docker pull ghcr.io/projecthorus/wenet:latest
 ```
+(If running the testing version, replace 'latest' with 'testing' in the above command)
 
 You must then start the container again using the `start_docker.sh` script.
 
