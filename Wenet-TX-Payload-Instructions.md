@@ -1,8 +1,7 @@
-Last Updated: 2024-11-03
+Last Updated: 2024-12-24
 
-**_NOTE: This page documents the new libcamera-based Wenet transmitter code. This is still in development, and should be considered experimental until a few successful flights have been performed._**
 
-This page documents the steps required to set up a Raspberry Pi (2A, 3, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
+This page documents the steps required to set up a Raspberry Pi (2A, 3, ZeroW, ZeroW2) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
 
 # 1. Required Hardware
 ## 1.1 Radio Module
@@ -66,11 +65,6 @@ In turn, this:
  * Grabs a copy of the Wenet git repository
  * Copies udev rules to be able to easily access a uBlox GPS unit at /dev/ublox
 
-**Until the libcamera changes are merged into the main branch, you will need to checkout the testing branch:**
-```console
-cd ~/wenet
-git checkout testing
-```
 
 Finally, we need to compile the LDPC Encoding library:
 ```console
