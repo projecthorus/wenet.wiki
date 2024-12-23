@@ -1,10 +1,13 @@
 Last Updated: 2024-12-24
 
 
-This page documents the steps required to set up a Raspberry Pi (2A, 3, ZeroW, ZeroW2) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
+This page documents the steps required to set up a Raspberry Pi (3, ZeroW, ZeroW2) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
 
 # 1. Required Hardware
-## 1.1 Radio Module
+## 1.1 Raspberry Pi
+Wenet transmitters have been successfully run using RPi 3, Zero W and Zero W2 units. For the latest versions of Wenet, we recommend the Pi Zero W2 for the multi-core CPU. Note that these can get quite warm on the ground, but will generally cool down in flight. 
+
+## 1.2 Radio Module
 The Wenet codebase currently supports using either a HopeRF RFM22B or a HopeRF [RFM98W](http://www.hoperf.com/upload/rf/RFM95_96_97_98W.pdf) radio module as the FSK modulator. The RFM22B is now obsolete, so the RFM98W option is probably better. 
 
 ### UpuTronics Shields
@@ -24,12 +27,12 @@ See the following diagram for details on what has to be connected on the board f
 ![4075-06](https://github.com/user-attachments/assets/35345c31-974c-401f-913c-0a21919ad8d7)
 
 
-## 1.2 Camera
+## 1.3 Camera
 The Wenet code is intended to be used with a PiCam. We recommend the v2 and HQ cameras.
 
 The newer PiCam v3 is known to drift in focus with temperature, and auto-focus is a bit temperamental (still some autofocus optimisation work to be done).
 
-## 1.3 GPS Unit (Optional)
+## 1.4 GPS Unit (Optional, but highly recommended)
 The Wenet transmitter code can optionally get payload position information from a uBlox GPS module (accessed via USB-Serial), and overlay the position on the downlinked image. This *must* be a uBlox module, as we use uBlox protocol to ensure the module is in airborne mode.
 
 USB-connected uBlox GPS units are available fairly cheaply on eBay, under the name 'VK-172 G-mouse'. These have a uBlox 7 chipset (or at least a very good clone of one...) and have been tested up to 37km altitude. They appear as an ACM serial device, and later on in the setup process a udev rule is added to provide a symlink to the serial port at /dev/ublox.
