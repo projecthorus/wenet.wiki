@@ -1,6 +1,9 @@
 Last Updated: 2024-07-21
 
-**WARNING - These instructions are now deprecated, as we have switched away from the legacy python picamera library. I'm keeping these in the wiki for reference purposes.**
+**WARNING - These instructions are now deprecated, as we have switched away from the legacy python picamera library. I'm keeping these in the wiki for reference purposes. Please use the [latest setup instructions](https://github.com/projecthorus/wenet/wiki/Wenet-TX-Payload-Instructions)**
+
+
+
 
 This page documents the steps required to set up a Raspberry Pi (2A, Zero, ZeroW) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it.
 
