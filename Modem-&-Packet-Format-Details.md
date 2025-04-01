@@ -23,7 +23,7 @@ The demodulator code ([drs232_ldpc](https://github.com/projecthorus/wenet/blob/m
 Future work should investigate making use of the radio IC's packet FIFO to send packets without the RS232 framing.
 
 ## Payload Formats
-Wenet packet payloads start with a single byte identifier, followed by 255 bytes of data. If the content to be transmitted is less than 255 bytes, it must be padded out to 255 bytes.
+Wenet packet payloads start with a single byte identifier, followed by 255 bytes of data. If the content to be transmitted is less than 255 bytes, it must be padded out to 255 bytes with 0x55 bytes.
 
 The following packet payload identifiers are used:
 * 0x00 - Text Message
