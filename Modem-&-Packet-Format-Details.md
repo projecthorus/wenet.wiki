@@ -47,7 +47,7 @@ Offset |Length |Data Type |Description |
 0 | 1 | uint8 | Packet Type (0x00)
 1 | 1 | uint8 | Message Length (length of message content field)
 2 | 2 | uint16 | Message ID, incremented with each message sent.
-4 | 252 | String | Message content, zero padded to fill out 256 byte payload.
+4 | 252 | String | Message content, padded to fill out 256 byte payload with 0x55 bytes
 
 
 ### 0x01 - GPS Telemetry
