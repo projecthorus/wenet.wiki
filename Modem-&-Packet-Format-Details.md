@@ -78,6 +78,8 @@ n | 4 | float32 | RPi Load average (5 min)
 n | 4 | float32 | RPi Load average (15 min)
 n | 4 | float32 | RPi Disk usage (%, of partition Wenet is running under)
 n | 4 | float32 | Lens Position (Autofocus-enabled cameras only, set to -999 otherwise)
+n | 4 | float32 | Sensor Temperature (Only some PiCameras support this, set to -999 otherwise)
+n | 4 | float32 | Autofocus Figure-of-merit (Autofocus-enabled cameras only, set to -999 otherwise)
 
 
 
