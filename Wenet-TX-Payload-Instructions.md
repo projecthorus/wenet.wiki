@@ -108,7 +108,7 @@ If required, the attached GPS unit can be used to synchronise the system clock, 
 To use this, we need to grab the ntpdshm python library from pip, and also install the NTPD server:
 ```console
 sudo apt-get install ntp
-sudo pip3 install ntpdshm
+sudo pip3 install ntpdshm --break-system-packages
 ```
 
 The NTP config file (`/etc/ntpsec/ntp.conf`) then need to be edited, and the following lines added at the end of the file:
