@@ -39,5 +39,7 @@ OVERSAMPLING=10
 FRAMING_MODE=wenet_ldpc
 ```
 
+If you are running more than one Wenet receiver on the same network, change the `IMAGE_PORT` setting on the second receiver to 7891, otherwise they can 'interfere' with each other.
+
 From there, you can restart/startup Wenet by running the start_docker.sh script, and you should be good to go!
 
