@@ -16,7 +16,7 @@ If using [WebWenet](https://wenet.sondehub.org), there is now a 'Wenet Configura
 
 <img width="469" height="376" alt="Screen Shot 2025-07-11 at 15 21 24" src="https://github.com/user-attachments/assets/31c1443a-c708-455f-95a6-4ec7db55cc56" />
 
-If receiving Wenet using the docker image, you will need to update, and download a new version of the startup_docker.sh file.
+If receiving [Wenet using the docker image](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Linux-using-Docker)), you will need to update, and download a new version of the startup_docker.sh file.
 
 Assuming you already have a Wenet receive setup going, you can update by running:
 ```console
