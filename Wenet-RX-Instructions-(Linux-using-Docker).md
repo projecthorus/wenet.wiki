@@ -120,7 +120,7 @@ chmod +x start_docker.sh
 
 **Modify the start_docker.sh script and update the fields within as appropriate. At the very least ensure you update your callsign!**
 
-You may also need to adjust the receive frequency depending on the launch you are receiving, and you may need to select the Wenet v2 mode if tracking a flight running the new experimental Wenet v2 mode!
+You may also need to adjust the receive frequency depending on the launch you are receiving, and you may need to select the Wenet v2 mode if tracking a flight running the new Wenet v2 mode!
 
 ### 3.2. Startup
 With your RTLSDR plugged in, from within the `wenet` directory, run the image by running:
