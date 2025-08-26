@@ -1,4 +1,4 @@
-Last Updated: 2024-12-24
+Last Updated: 2025-08-26
 
 
 This page documents the steps required to set up a Raspberry Pi (3, ZeroW, ZeroW2) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
