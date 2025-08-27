@@ -8,7 +8,7 @@ Packet framing is as follows:
 * Checksum: CRC16-CCITT checksum ('crc-ccitt-false' in crcmod) of the payload, sent little-endian. 
 * Parity bits: 516 bits (zero-padded to 65 bytes) of LDPC parity bits, using a r=0.8 Repeat-accumulate code, developed by Bill Cowley, VK5DSP. See [ldpc_enc.c](https://github.com/projecthorus/wenet/blob/master/tx/ldpc_enc.c) for more details.
 
-In Wenet v2 (I2S) mode, the payload, checksum and parity bits are scrambled by XORing each byte with [this sequence](https://github.com/projecthorus/wenet/blob/master/tx/radio_wrappers.py#L386). In legacy UART mode no scrambling is used, as the start and stop bits provide sufficient transitions for the demodulator's symbol timing estimator.
+In Wenet v2 (I2S) mode, the payload, checksum and parity bits are scrambled by XORing each byte with repeats of [this sequence](https://github.com/projecthorus/wenet/blob/master/tx/radio_wrappers.py#L386). In legacy UART mode no scrambling is used, as the start and stop bits provide sufficient transitions for the demodulator's symbol timing estimator.
 
 No interleaving is used. It was decided this was un-necessary due to the very short on-air time of each packet. Robustness to 'swing-fading' (fading from the balloon payload swinging or spinning) would require very long interleaving durations, which were deemed impractical for this system.
 
