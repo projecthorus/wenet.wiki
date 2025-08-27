@@ -25,7 +25,7 @@ Adafruit also sell a [suitable shield](https://www.adafruit.com/product/4075) wh
 
 See the following diagram for details on what has to be connected on the board for Wenet operation:
 
-![4075-06](https://github.com/user-attachments/assets/35345c31-974c-401f-913c-0a21919ad8d7)
+![4075-06_I2S](https://github.com/user-attachments/assets/60c5a286-fd3c-40ea-8498-59b2bbcb485f)
 
 
 ## 1.3 Camera
@@ -55,7 +55,7 @@ Install the required dependencies from apt-get using:
 ```console
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts --no-install-recommends
+sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts python3-alsaaudio --no-install-recommends
 ```
 
 ## 2.1 SSDV
@@ -79,31 +79,27 @@ In turn, this:
  * Copies udev rules to be able to easily access a uBlox GPS unit at /dev/ublox
 
 
-Finally, we need to compile the LDPC Encoding library:
+Finally, we need to compile the LDPC Encoding library, and the I2S drivers:
 ```console
 cd ~/wenet/tx/
-gcc -fPIC -shared -o ldpc_enc.so ldpc_enc.c
+./build.sh
 ```
+You may be asked for your password (required to install the I2S driver).
+
 
 ## 2.3 Raspi-Config
 Run `sudo raspi-config`, and under Interfacing options, enable:
  * SPI
- * Serial (When prompted, set 'Enable Login Shell' to NO, and 'Serial Port Hardware Enabled' to YES.)
 
 ## 2.4 Raspberry Pi Boot / Overlay Settings
-Edit `/boot/config.txt` (e.g. `sudo nano /boot/config.txt` and add the following lines at the end as required.
-Note that on Bookworm this file is now `/boot/firmware/config.txt`
-
-For Pi Zero W, Pi 3 and other RPis with bluetooth, we need to add:
-```
-dtoverlay=pi3-disable-bt
-```
-This makes sure that we have access to the 'good' UART peripheral on the RPI, not the very limited Mini-UART.
-
-We may also need to under-clock the CPU to avoid `Oops - undefined instruction: 0 [#1] ARM` errors due to overheating:
+Edit `/boot/firmware/config.txt` (e.g. `sudo nano /boot/firmware/config.txt` and add the following lines at the end, in the `[all]` section.
 ```
 arm_freq=700
+dtparam=i2s=on
+dtoverlay=i2smaster
 ```
+
+These enable the I2S peripheral (which we will be using to modulate), and also under-clock the CPU to avoid issues with overheating.
 
 If using a PiCam v3, it's highly recommended to adjust the camera link frequency to move its harmonics away from the GPS L1 frequency. To do this, look for the line `camera_auto_detect=1` and comment it out. Then add the following line at the bottom of the file:
 ```
@@ -142,11 +138,11 @@ This will produce SSDV-compressed versions of the JPEG images, and may take a fe
 Now, we need to start up the radio module:
 ```console
 cd ~/wenet/tx
-python3 tx_test_images.py --rfm98w 0 --frequency <freq>
+python3 tx_test_images.py --rfm98w-i2s 0 --baudrate 96000 --frequency <freq>
 ```
-Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is over 300 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence, though it's possible to run this with even a Foundation level license.
+Replace `<freq>` with a frequency in MHz that you are licensed to use. Note that the transmitted signal is around 200 kHz wide, so is in breach of the ISM regulations in most countries. Here in Australia, we run our Wenet payloads on 443.500 MHz, under an Advanced amateur radio licence, though it's possible to run this with even a Foundation level license.
 
-Depending on your LoRa shield, your module might be using a different chip-select line than the default (CE0). To select the other chip-select line, you can change the `0` to a `1` in the command above (e.g. `--rfm98w 1`. Note that you will also need to change this in any startup scripts you might use later.
+Depending on your LoRa shield, your module might be using a different chip-select line than the default (CE0). To select the other chip-select line, you can change the `0` to a `1` in the command above (e.g. `--rfm98w-i2s 1`. Note that you will also need to change this in any startup scripts you might use later.
 
 The test images will now start transmitting.
 
@@ -166,7 +162,7 @@ If you set up NTPD earlier, you can add `--ntp` before `/dev/ublox`, and then in
 We can start up a basic version of the image transmission script to check communication with the camera and general transmissions are OK.
 ```console
 cd ~/wenet/tx
-sudo python3 tx_picamera2_gps.py --rfm98w 0 --frequency <freq> YOURCALL
+sudo python3 tx_picamera2_gps.py --rfm98w-i2s 0 --frequency <freq> YOURCALL
 ```
 (It's unfortunately easier to run these scripts as sudo from now on, as some of them need to set system time.)
 
