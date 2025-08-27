@@ -1,8 +1,8 @@
 Last Updated: 2025-08-26
 
-**Note - This page is undergoing an update for the Wenet v2 mode. Information transmitting using the Legacy UART mode is [available here](https://github.com/projecthorus/wenet/wiki/Wenet-TX-Payload-Instructions-(Legacy-UART-Mode)).**
+**Note - This page has been update to describe setup for the Wenet v2 mode. Information on transmitting using the Legacy UART mode is [available here](https://github.com/projecthorus/wenet/wiki/Wenet-TX-Payload-Instructions-(Legacy-UART-Mode)).**
 
-This page documents the steps required to set up a Raspberry Pi (3, ZeroW2) as a Wenet transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
+This page documents the steps required to set up a Raspberry Pi (3, ZeroW2) as a Wenet v2 transmitter. These instructions assume that you already have a Raspbian installation set up on a Raspberry Pi, and have SSH access to it. 
 
 # 1. Required Hardware
 ## 1.1 Raspberry Pi
