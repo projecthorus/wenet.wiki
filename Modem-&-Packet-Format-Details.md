@@ -8,19 +8,25 @@ Packet framing is as follows:
 * Checksum: CRC16-CCITT checksum ('crc-ccitt-false' in crcmod) of the payload, sent little-endian. 
 * Parity bits: 516 bits (zero-padded to 65 bytes) of LDPC parity bits, using a r=0.8 Repeat-accumulate code, developed by Bill Cowley, VK5DSP. See [ldpc_enc.c](https://github.com/projecthorus/wenet/blob/master/tx/ldpc_enc.c) for more details.
 
-No scrambling or interleaving is used in the transmission. It was decided this was un-necessary due to the very short on-air time of each packet. Robustness to 'swing-fading' (fading from the balloon payload swinging or spinning) would require very long interleaving durations, which were deemed impractical for this system.
+In Wenet v2 (I2S) mode, the payload, checksum and parity bits are scrambled by XORing each byte with [this sequence](https://github.com/projecthorus/wenet/blob/master/tx/radio_wrappers.py#L386). In legacy UART mode no scrambling is used, as the start and stop bits provide sufficient transitions for the demodulator's symbol timing estimator.
+
+No interleaving is used. It was decided this was un-necessary due to the very short on-air time of each packet. Robustness to 'swing-fading' (fading from the balloon payload swinging or spinning) would require very long interleaving durations, which were deemed impractical for this system.
 
 ## Modulation
 * Modulation: 2-FSK
-* Baud Rate: Ideally 115.2k, however thanks to the RPi's UART module it's actually 115177 baud.
+* Baud Rate:
+ * Wenet v2 (I2S) Mode: 96 kbaud
+ * Legacy UART Mode: Ideally 115.2 kbaud, however thanks to the RPi's UART module it's actually 115177 baud.
 
+### Wenet v2 (I2S) Mode
+In Wenet v2 we use the I2S peripheral to generate our modulating bitstream. Each byte is sent MSB first.
+
+### Legacy UART Mode
 As we are using the RPi's UART to modulate the radio IC in direct-asynchronous mode, this means we are unfortunately transmitting each byte described below with RS232 framing. This means our byte is actually encoded as: `0 LSB ... MSB 1`, and we have a 20% overhead. This is certainly non-ideal, but did provide a very easy way of building a functional high-speed FSK transmitter.
 
 The theoretical user data rate through the Wenet link (after packet framing and FEC) ends up being approximately 9kB/s.
 
 The demodulator code ([drs232_ldpc](https://github.com/projecthorus/wenet/blob/master/src/drs232_ldpc.c)) handles the 'de-RS232-ing' and performs LDPC decoding. 
-
-Future work should investigate making use of the radio IC's packet FIFO to send packets without the RS232 framing.
 
 ## Payload Formats
 Wenet packet payloads start with a single byte identifier, followed by 255 bytes of data. If the content to be transmitted is less than 255 bytes, it must be padded out to 255 bytes with 0x55 bytes.
