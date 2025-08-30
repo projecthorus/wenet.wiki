@@ -12,10 +12,12 @@ With a heap of work from Michaela VK3FUR, we now have a more bandwidth-efficient
 * Narrower bandwidth
 
 ## How to Receive
+### WebWenet
 If using [WebWenet](https://wenet.sondehub.org), there is now a 'Wenet Configuration' section in the Configuration page, where you can select Wenet v2.
 
 <img width="469" height="376" alt="Screen Shot 2025-07-11 at 15 21 24" src="https://github.com/user-attachments/assets/31c1443a-c708-455f-95a6-4ec7db55cc56" />
 
+### Docker Image
 If receiving [Wenet using the docker image](https://github.com/projecthorus/wenet/wiki/Wenet-RX-Instructions-(Linux-using-Docker)), you will need to update, and download a new version of the startup_docker.sh file.
 
 Assuming you already have a Wenet receive setup going, you can update by running:
