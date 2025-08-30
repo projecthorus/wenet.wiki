@@ -146,7 +146,7 @@ Depending on your LoRa shield, your module might be using a different chip-selec
 
 The test images will now start transmitting.
 
-Hopefully images will start appearing on your Wenet receiver! If you're not seeing any modulation, or the images seem to be overly corrupted (lots of missing packets), then you might not be be using the correct UART, and you need to double check those dtoverlay settings.
+Hopefully images will start appearing on your Wenet receiver!
 
 ## 3.2 GPS Check
 To check that the RPi can communicate with an attached uBlox GPS unit, run:
