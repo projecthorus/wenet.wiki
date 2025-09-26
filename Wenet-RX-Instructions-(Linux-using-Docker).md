@@ -1,4 +1,4 @@
-Last Updated: 2024-11-16
+Last Updated: 2025-09-27
 
 The current simplest way of setting up a Wenet receiver station is to use the [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image. This avoids the need to build dependencies, and lets you get into receiving quickly. Wenet Docker images are available for the majority of Linux platforms. Unfortunately we cannot provide docker images for Windows or OSX at this time
 
@@ -120,7 +120,7 @@ chmod +x start_docker.sh
 
 **Modify the start_docker.sh script and update the fields within as appropriate. At the very least ensure you update your callsign!**
 
-You may also need to adjust the receive frequency depending on the launch you are receiving, and you may need to select the Wenet v2 mode if tracking a flight running the new Wenet v2 mode!
+You may also need to adjust the receive frequency depending on the launch you are receiving, and you may need to [select the Wenet v2 mode](https://github.com/projecthorus/wenet/blob/master/start_docker.sh#L36) if tracking a flight running the new Wenet v2 mode!
 
 ### 3.2. Startup
 With your RTLSDR plugged in, from within the `wenet` directory, run the image by running:
@@ -163,9 +163,13 @@ Updating the docker image can be accomplished by running:
 ```
 $ docker pull ghcr.io/projecthorus/wenet:latest
 ```
-(If running the testing version, replace 'latest' with 'testing' in the above command)
 
-You must then start the container again using the `start_docker.sh` script.
+You will likely also need to re-download the `start_docker.sh` script, as new settings may have been added:
+```
+curl -o start_docker.sh https://raw.githubusercontent.com/projecthorus/wenet/master/start_docker.sh
+chmod +x start_docker.sh
+```
+You will then need to modify the `start_docker.sh` script, and run it to restart the docker container.
 
 ### 3.7. Not Starting automatically on boot
 By default, the Wenet docker image will start automatically on boot. 
