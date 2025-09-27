@@ -1,4 +1,6 @@
-Last Updated: 2024-10-04
+Last Updated: 2025-09-27
+
+**WARNING - These instructions have not yet been updated for Wenet v2 support.**
 
 [KA9Q-Radio](https://github.com/ka9q/ka9q-radio) is a very high performance multi-channel SDR server and demodulator, written by Phil Karn, KA9Q. Use of KA9Q-Radio allows multiple Wenet, horusdemodlib, and other receivers share a single SDR simultaneously as long as all transmitters are within the bandwidth of the receiver. In this document, KA9Q-Radio is configured to establish multiple receiver channels that output on unique multicast RTP streams. 
 
