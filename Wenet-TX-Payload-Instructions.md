@@ -169,10 +169,11 @@ sudo python3 tx_picamera2_gps.py --rfm98w-i2s 0 --frequency <freq> YOURCALL
 Debug information on the scripts current actions will be written to the terminal. Images should be captured, re-sized, and transmitted via the FSK modulator. To exit, Ctrl-C (might need to do this a few times.. sometimes things get stuck!)
 
 # 3.4 Setting the Focus
-You can get a 'live' video stream from your camera over a network by using the `raspivid` utility, which can be started with:
+You can get a 'live' video stream from your camera over a network by using the `rpicam-vid` utility, which can be started with:
 ```console
-libcamera-vid -t 0 -l -o tcp://0.0.0.0:3333 --width 1920 --height 1080
+rpicam-vid -t 0 -l -o tcp://0.0.0.0:3333 --width 1920 --height 1080
 ```
+If this isn't already installed, you can get it by running `sudo apt-get install rpicam-apps`
 
 Access the stream by opening VideoLan Player (VLC) and opening a network address of: `tcp/h264://your.pi.ip.address:3333`
 
