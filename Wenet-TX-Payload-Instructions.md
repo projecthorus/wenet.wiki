@@ -162,7 +162,7 @@ If you set up NTPD earlier, you can add `--ntp` before `/dev/ublox`, and then in
 We can start up a basic version of the image transmission script to check communication with the camera and general transmissions are OK.
 ```console
 cd ~/wenet/tx
-sudo python3 tx_picamera2_gps.py --rfm98w-i2s 0 --frequency <freq> YOURCALL
+sudo python3 tx_picamera2_gps.py --rfm98w-i2s 0 --baudrate 96000 --frequency <freq> YOURCALL
 ```
 (It's unfortunately easier to run these scripts as sudo from now on, as some of them need to set system time.)
 
