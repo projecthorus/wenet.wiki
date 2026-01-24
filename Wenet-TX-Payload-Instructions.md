@@ -6,7 +6,9 @@ This page documents the steps required to set up a Raspberry Pi (3, ZeroW2) as a
 
 # 1. Required Hardware
 ## 1.1 Raspberry Pi
-Wenet transmitters have been successfully run using RPi 3, Zero W and Zero W2 units. However for Wenet V2, we recommend the Pi Zero W2 for the multi-core CPU. Note that these can get quite warm on the ground, but will generally cool down in flight.
+Wenet transmitters have been successfully run using RPi 3, Zero W and Zero W2 units. However for Wenet V2, we recommend the Pi Zero W2 for the multi-core CPU (which also supports 64-bit OSes). Note that these can get quite warm on the ground, but will generally cool down in flight.
+
+Wenet transmit has been tested on Raspbian Bullseye, Bookworm and Trixie. 
 
 ## 1.2 Radio Module
 The Wenet codebase currently supports using a HopeRF [RFM98W or RFM96W](http://www.hoperf.com/upload/rf/RFM95_96_97_98W.pdf) radio module as the FSK modulator. 
@@ -55,7 +57,12 @@ Install the required dependencies from apt-get using:
 ```console
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts python3-alsaaudio --no-install-recommends
+sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts python3-alsaaudio python3-crc --no-install-recommends
+```
+
+If you are running a version of Raspbian older than Trixie, then the python3-crc package may not be available. If you see an error indicating as such, you can install it via pip using the command:
+```
+$ sudo pip3 install crc --break-system-packages
 ```
 
 ## 2.1 SSDV
