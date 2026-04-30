@@ -29,6 +29,8 @@ See the following diagram for details on what has to be connected on the board f
 
 ![4075-06_I2S](https://github.com/user-attachments/assets/60c5a286-fd3c-40ea-8498-59b2bbcb485f)
 
+### Other Options
+* Open source shield from Tynet.eu: https://github.com/Tysonpower/wenet_tx_hat
 
 ## 1.3 Camera
 The Wenet code is intended to be used with a PiCam. We recommend the v2 and HQ cameras.
