@@ -70,7 +70,7 @@ $ sudo pip3 install crc --break-system-packages
 ## 2.1 SSDV
 We need fsphil's ['slow-scan digital video'](https://github.com/fsphil/ssdv) compression utility available on the system. From the home directory, run:
 ```console
-git clone https://github.com/fsphil/ssdv.git
+git clone https://codeberg.org/fsphil/ssdv.git
 cd ssdv 
 make
 sudo make install
