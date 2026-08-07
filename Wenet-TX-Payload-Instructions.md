@@ -115,6 +115,11 @@ If using a PiCam v3, it's highly recommended to adjust the camera link frequency
 dtoverlay=imx708,link-frequency=447000000
 ```
 
+If using an IMX477-based camera (e.g. the PiCam HQ or [this one from Arducam](https://www.arducam.com/12-3mp-477m-hq-camera-module-for-raspberry-pi-with-135d-m12-wide-angle-lens.html)) then comment out the `camera_auto_detect=1` as above, and use the following dtoverlay line:
+```
+dtoverlay=imx477,link-frequency=453000000
+```
+
 Reboot for these changes to take effect.
 
 ## 2.5 GPS-NTPD Sync (Optional)
