@@ -36,7 +36,8 @@ The following packet payload identifiers are used:
 * 0x01 - GPS Telemetry
 * 0x02 - Orientation Telemetry
 * 0x03 - Secondary Payload Telemetry
-* 0x04 - Image Telemetry
+* 0x04 - Image Telemetry (actually 0x54 is used for this, but very rarely)
+* 0x05 - CBOR-format Secondary Payload Telemetry
 * 0x55 - SSDV Image Packet, format defined here: https://ukhas.org.uk/guides:ssdv
 * 0x56 - Idle packet. Sent when there is nothing in the queue to be downlinked. Contains 255 repeats of 0x56.
 
@@ -109,3 +110,11 @@ Offset |Length |Data Type |Description |
 ### 0x04 - Imagery Telemetry
 SHSSP flight specific packet, refer [here](https://docs.google.com/document/d/12230J1X3r2-IcLVLkeaVmIXqFeo3uheurFakElIaPVo/edit?usp=sharing) for details. Was used to provide a snapshot of payload position and orientation when an image was captured, to assist with geo-referencing of imagery.
 
+### 0x05 - CBOR Secondary Payload Telemetry
+Telemetry from secondary payloads, provided in [CBOR](https://en.wikipedia.org/wiki/CBOR) format. 
+
+Offset |Length |Data Type |Description |
+--------|--------|-----------|-------------|
+0 | 1 | uint8 | Packet Type (0x05)
+1 | 1 | uint8 | Data Length
+2 | 254 | uint8* | CBOR packet data, zero padded to fill out 256 byte payload.
