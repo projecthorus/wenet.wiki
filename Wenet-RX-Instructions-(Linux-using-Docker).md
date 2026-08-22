@@ -49,21 +49,20 @@ sudo apt-get upgrade
 ```
 
 ### 2.2. Installing Docker
-It is highly recommended that you use the latest version of Docker, rather than the one available from your systems default package repositories. If you already have Docker installed, then hopefully you already know what you're doing here!
+If you are running Raspbian/Debian Trixie, the Raspbian-provided version of docker works fine, and you can install this with:
+```
+sudo apt-get install docker.io
+```
 
-A quick way to install the latest version of Docker is by using the [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
+If running an older distribution (Debian/Raspbian bookworm or older), we recommend installing the latest version of docker using their  [convenience script](https://docs.docker.com/engine/install/debian/#install-using-the-convenience-script):
 
 ```sh
+sudo apt-get remove docker-engine docker docker.io docker-ce docker-ce-cli docker-compose-plugin
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 ```
 
-If you see errors along the lines of "InRelease' changed its 'Suite' value from 'stable' to 'oldstable'", then you are likely running an out-of-date version of Raspbian. You can temporarily get around this error by running the command:
-```sh
-sudo apt update --allow-releaseinfo-change
-```
-
-To be able to run `docker` commands as your non-root user (recommended), run:
+To be able to run `docker` commands as your non-root user (recommended!!), run:
 
 ```sh 
 sudo usermod -aG docker $(whoami)
