@@ -1,4 +1,4 @@
-Last Updated: 2025-08-26
+Last Updated: 2026-08-22
 
 **Note - This page has been update to describe setup for the Wenet v2 mode. Information on transmitting using the Legacy UART mode is [available here](https://github.com/projecthorus/wenet/wiki/Wenet-TX-Payload-Instructions-(Legacy-UART-Mode)).**
 
@@ -59,7 +59,7 @@ Install the required dependencies from apt-get using:
 ```console
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts python3-alsaaudio python3-crc --no-install-recommends
+sudo apt-get install git build-essential vim python3-dev python3-numpy python3-picamera2 python3-crcmod python3-spidev python3-pip python3-serial python3-rpi.gpio imagemagick gsfonts python3-alsaaudio python3-crc libimage-exiftool-perl --no-install-recommends
 ```
 
 If you are running a version of Raspbian older than Trixie, then the python3-crc package may not be available. If you see an error indicating as such, you can install it via pip using the command:
