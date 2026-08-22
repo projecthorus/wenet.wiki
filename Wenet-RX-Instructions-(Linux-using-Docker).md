@@ -1,4 +1,4 @@
-Last Updated: 2025-09-27
+Last Updated: 2028-08-22
 
 The current simplest way of setting up a Wenet receiver station is to use the [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image. This avoids the need to build dependencies, and lets you get into receiving quickly. Wenet Docker images are available for the majority of Linux platforms. Unfortunately we cannot provide docker images for Windows or OSX at this time
 
