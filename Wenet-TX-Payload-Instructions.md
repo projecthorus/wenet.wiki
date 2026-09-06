@@ -99,6 +99,7 @@ You may be asked for your password (required to install the I2S driver).
 ## 2.3 Raspi-Config
 Run `sudo raspi-config`, and under Interfacing options, enable:
  * SPI
+ * I2C
 
 ## 2.4 Raspberry Pi Boot / Overlay Settings
 Edit `/boot/firmware/config.txt` (e.g. `sudo nano /boot/firmware/config.txt` and add the following lines at the end, in the `[all]` section.
